@@ -308,6 +308,9 @@ of $T_\sigma$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
+The arithmetic of (1) and the last step of (2) are mechanized in Lean
+(\texttt{lean/ATGLean/Network.lean}: \texttt{cost\_identity}, \texttt{cut\_bound}).
+
 (1) $W(\{P_i,P_j\})=d_{ij}=c_i+c_j$ by \cref{prop:perimeter} and the definition of $c_v$, and
 $W(S)=c_0+c_1+c_2$ by \cref{prop:triangle}. So message $k$ costs $\sum_{v\in Q_k}c_v$; sum over $k$.
 
