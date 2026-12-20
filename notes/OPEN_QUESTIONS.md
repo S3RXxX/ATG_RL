@@ -70,14 +70,12 @@ point remains possible later.
 equality cited in the remark after Prop. `prop:logrank-comm`, and the log-rank lower bound
 attribution (Mehlhorn–Schmidt 1982).
 
-**Q15 (open; Phase 3).** Point-to-point communication with cost = Σ (bits × edge length).
-In the cycle game H/ln 2 = 3 = that cost; in the broadcast game H/ln 2 = W = 1.5 < 2 (two
-unit edges); in parity-to-one-agent H/ln 2 = 1.5 < 2. Is H/ln 2 ≤ the least distance-weighted
-point-to-point cost in general? Not yet stated as a conjecture; private-channel protocols do
-not have box-shaped leaves, so the proof of Prop. `prop:three-agent`(3) does not transfer.
-Modelling choice for the user (rule 6) if pursued.
+**Q15 (resolved → D10, Prop. `prop:network`).** Point-to-point with distance-weighted cost:
+H ≤ (ln 2) C and Σ c_v log2 r_v ≤ C for the induced selection; every ATG-certified lower
+bound is dominated by the elementary cut bound. Open: adaptive schedules; whether
+min_σ H ≤ (ln 2) C_p2p can be strict for non-code games in a way the cut bound misses.
 
-**Q16 (open).** Field. Our ranks are over Q. ATG says the spectral systems exist over any field
+**Q16 (resolved → D9: Q).** Field. Our ranks are over Q. ATG says the spectral systems exist over any field
 ([ATG] `main.tex` l.7018–7019). The parity tensor Σ e_a⊗e_b⊗e_{a⊕b} is equivalent to the unit
 tensor ⟨2⟩ over Q but not over F_2, so values of non-code tensors and of codes under
 Thm. A.1 may depend on the characteristic (the cut ranks |π_S C||π_{J∖S}C|/|C| do not).

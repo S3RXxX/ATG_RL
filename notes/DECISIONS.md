@@ -68,3 +68,15 @@ with deterministic number-in-hand *blackboard* communication (every bit is seen 
 agents), the direct extension of D3. A point-to-point (private channel) model is the
 alternative; see Q15.
 
+
+**D9 [decided by user, 2026-12-20] Field Q.** All ranks and tensors are over Q (resolves Q16
+for the thesis). Values may differ over other fields (parity example, thesis remark after
+Prop. `prop:three-agent`).
+
+**D10 [decided by user, 2026-12-20; details proposed by Claude] Point-to-point comparison.**
+Three agents, deterministic protocols with a *fixed schedule* of one-bit messages; content
+depends on the sender's view. A bit with participants Q (sender plus receivers) costs
+W(Q): d_ij for point-to-point, W(S) for a broadcast (optional variant). Rationale: this is
+exactly the ATG price of a shared label on Q, so the cost of a protocol is the value of
+the message tensors it uses. Adaptive schedules (who speaks next depends on the inputs)
+are not covered; for blackboard they are (Prop. `prop:three-agent`(3)).

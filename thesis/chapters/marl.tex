@@ -242,8 +242,8 @@ Examples on the unit triangle ($W=\frac32$), each with a unique optimum, $|X_i|=
  field-dependent, and here $H/\ln2=1.5<D_{\mathrm{bb}}=2$.
 \end{itemize}
 The cycle and the broadcast suggest that $H$ prices a bit sent along an edge at the edge
-length and a broadcast bit at $W$. A blackboard bit costs one unit in both cases. A
-comparison with distance-weighted point-to-point communication is open (Q15).
+length and a broadcast bit at $W$. A blackboard bit costs one unit in both cases.
+\Cref{sec:network} makes this precise.
 \end{remark}
 
 \begin{remark}[Numerical observation, experiment~04]
@@ -253,4 +253,106 @@ $D_{\mathrm{bb}}$: the pairs $(H/\ln2,D_{\mathrm{bb}})$ were $(1.5,1)$ in 24 gam
 (B) Over 200 random games ($|X_i|=|A_i|=2$, payoffs in $\{0,1,2\}$, at most 512
 optimal selections; 739 games skipped), the minimum over $\sigma$ of the best lower bound
 of (1) was at most $W\,D_{\mathrm{bb}}$ bits, as (3) requires, with $D_{\mathrm{bb}}\in\{1,2,3\}$.
+\end{remark}
+
+\section{Distance-weighted network protocols}\label{sec:network}
+
+Decisions D9 (field $\Q$) and D10. The setting is that of \cref{def:three-game}, with
+$c_v$ the coefficients of \cref{prop:triangle}.
+
+\begin{definition}[Network protocol and its cost]\label{def:network}
+A (fixed-schedule) network protocol is a finite sequence of messages $b_1,\dots,b_m$. Each
+message $b_k$ has a sender $i_k$ and a non-empty set $R_k$ of receivers among the other
+two agents, both fixed in advance; its value in $\{0,1\}$ is a function of $x_{i_k}$ and of
+the values of the earlier messages received by $i_k$ (the sender's \emph{view}). At the end agent
+$v$ outputs a function of its view. The protocol solves $u$ if the joint output lies in
+$\mathrm{Opt}(x)$ for all $x$. Let $Q_k=\{i_k\}\cup R_k$. The cost is
+$C(\pi)=\sum_kW(\{P_j:j\in Q_k\})$: the edge length $d_{ij}$ for a point-to-point bit,
+$W(S)$ for a broadcast. $C_{\mathrm{p2p}}(u)$ and $C_{\mathrm{bc}}(u)$ are the least costs of
+protocols that solve $u$ using only point-to-point messages, respectively both kinds.
+$B_v(\pi)$ is the number of messages $k$ with $v\in Q_k$.
+\end{definition}
+
+\begin{lemma}[Protocols are tensor networks]\label{lem:protocol-network}
+Let $\pi$ solve $u$ with induced selection $\sigma$. Let $M=\bigotimes_kD_{Q_k}(2)$, where
+$D_{Q_k}(2)=\sum_{\beta\in\{0,1\}}\bigotimes_{j\in Q_k}e_\beta$ has one leg at each $P_j$, $j\in Q_k$.
+There are linear maps $L_i$, each acting only on the legs at $P_i$, with
+$(\otimes_iL_i)M=T_\sigma$.
+\end{lemma}
+\begin{proof}
+A basis vector of the legs at $P_i$ is an assignment $w_i$ of a bit to each message $k$ with
+$i\in Q_k$. Given $x_i$ and $w_i$, let $\mathrm{ok}_i(x_i,w_i)$ hold if every message sent by
+$i$ has the value in $w_i$ that $i$ computes from $x_i$ and the values in $w_i$ of the earlier
+messages it received. Put
+\[L_i(e_{w_i})=\sum_{x_i:\ \mathrm{ok}_i(x_i,w_i)}e_{(x_i,\,g_i(x_i,w_i))},\]
+where $g_i$ is $i$'s output rule applied to its received values in $w_i$. Since $M$ is the
+sum over global assignments $w\in\{0,1\}^m$ of $\bigotimes_ie_{w|_i}$,
+\[(\otimes_iL_i)M=\sum_x\ \sum_{w:\ \mathrm{ok}_i(x_i,w|_i)\ \forall i}\ \bigotimes_ie_{(x_i,g_i(x_i,w|_i))}.\]
+For fixed $x$, exactly one $w$ satisfies all $\mathrm{ok}_i$: by induction on $k$, the
+value of $b_k$ is forced by $x_{i_k}$ and the earlier values, so $w$ is the run of $\pi$ on
+$x$. For that $w$, $g_i(x_i,w|_i)=\sigma_i(x)$. Hence the sum is $T_\sigma$.
+\end{proof}
+
+\begin{proposition}[ATG value and network cost]\label{prop:network}
+Let $\pi$ solve $u$, with induced selection $\sigma$, and let $r_v$ be the flattening ranks
+of $T_\sigma$.
+\begin{enumerate}
+\item $C(\pi)=\sum_vc_vB_v(\pi)$.
+\item $r_v\le2^{B_v(\pi)}$ for every $v$; hence $\sum_vc_v\log_2r_v\le C(\pi)$. This uses no ATG
+ axiom.
+\item For every geometric tensor functional obeying \cite[\S\S4.1--4.2]{OAI:ERH},
+ $H(T_\sigma)\le(\ln2)\,C(\pi)$. Hence $\min_\sigma H(T_\sigma)\le(\ln2)\,C_{\mathrm{bc}}(u)\le(\ln2)\,C_{\mathrm{p2p}}(u)$.
+\item Assume \cref{cthm:cut}. If the support of $T_\sigma$ is an affine coset, then
+ $H(T_\sigma)=(\ln2)\sum_vc_v\log_2r_v$: the ATG value equals the cut bound of (2).
+\item Every lower bound in \cref{prop:three-agent}(1) is at most $(\ln2)\sum_vc_v\log_2r_v$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $W(\{P_i,P_j\})=d_{ij}=c_i+c_j$ by \cref{prop:perimeter} and the definition of $c_v$, and
+$W(S)=c_0+c_1+c_2$ by \cref{prop:triangle}. So message $k$ costs $\sum_{v\in Q_k}c_v$; sum over $k$.
+
+(2) Across the cut $\{P_v\}\mid\{P_w,P_z\}$, the factor $D_{Q_k}(2)$ has rank $2$ if
+$v\in Q_k$ (it has legs on both sides, as $|Q_k|\ge2$) and rank $1$ otherwise (all legs on
+one side). Ranks across a cut multiply under $\otimes$, so $M$ has rank $2^{B_v}$, and local
+maps do not increase rank across a cut. By \cref{lem:protocol-network}, $r_v\le2^{B_v}$.
+Multiply $\log_2r_v\le B_v$ by $c_v\ge0$, sum, and use (1).
+
+(3) By (A) and (D), $H(M)=\sum_kW(Q_k)\log2=(\ln2)\,C(\pi)$. Apply (R) to
+\cref{lem:protocol-network}. Take $\pi$ optimal; point-to-point protocols are among those
+counted by $C_{\mathrm{bc}}$.
+
+(4) \Cref{prop:three-agent}(5), with natural logarithms converted.
+
+(5) The matrix $T_\sigma\times_z\xi$ has its column space in $U_v$ and its row space in $U_w$
+(notation of the proof of \cref{prop:three-agent}), so its rank is at most $\min(r_v,r_w)$,
+and $d_{vw}=c_v+c_w$ gives $d_{vw}\log\min(r_v,r_w)\le c_v\log r_v+c_w\log r_w$. If local maps
+take $T_\sigma$ to $\langle r\rangle$, then $r\le r_i$ for all $i$, because $\langle r\rangle$ has
+all flattening ranks $r$, so $W\log r=\sum_ic_i\log r\le\sum_ic_i\log r_i$.
+\end{proof}
+
+\begin{remark}[Reading of \cref{prop:network}]
+With the cost of a bit set to the width of its participants, which is the ATG price of a
+shared label, protocols are tensor networks and $H$ is at most the protocol cost. So the
+ATG value lower-bounds distance-weighted communication, with constant $1$ rather than
+the $W$ of \cref{prop:three-agent}(3). The comparison is with the elementary cut bound
+$\sum_vc_v\log_2r_v$. It is equally a lower bound, it equals $H/\ln2$ on code selections,
+and by (5) it dominates every lower bound on $H$ that we can certify from the axioms. On
+the evidence so far, the ATG value adds nothing to the cut bound for network cost. Any
+separation would have to come from non-code tensors with $H$ strictly above
+$(\ln2)\sum_vc_v\log_2r_v$, and the axioms we use cannot certify that.
+On the unit triangle, $(\text{cut}, C_{\mathrm{p2p}}, C_{\mathrm{bc}})$ is $(3,3,3)$ for the cycle,
+$(1.5,2,1.5)$ for the broadcast, $(1.5,2,2)$ for parity to one agent and $(3,4,3.5)$ for parity
+to all three. The cycle and the broadcast are tight. The parity examples are not, because
+costs are sums of bit prices and the cut bound is not.
+\end{remark}
+
+\begin{remark}[Numerical observation, experiment~05]
+Unit triangle, $|X_i|=|A_i|=2$, exact least costs over all fixed-schedule protocols.
+(A) Over the $512$ affine games over $\mathbb Z/2$, $H/\ln2$ (equal to the cut bound) equals
+$C_{\mathrm{p2p}}$ in $288$ games and $C_{\mathrm{bc}}$ in $384$. The gap is never more than one bit
+($C_{\mathrm{p2p}}-H/\ln2\in\{0,\frac12,1\}$).
+(B) Over $100$ random games (payoffs in $\{0,1,2\}$, at most $256$ optimal selections; $839$
+skipped), $\min_\sigma\sum_vc_v\log_2r_v\le C_{\mathrm{bc}}\le C_{\mathrm{p2p}}$ always, and the lower
+bounds of \cref{prop:three-agent}(1) never exceeded the cut bound, as (5) requires. The
+cut bound was attained by $C_{\mathrm{p2p}}$ in one game and by $C_{\mathrm{bc}}$ in three.
 \end{remark}
