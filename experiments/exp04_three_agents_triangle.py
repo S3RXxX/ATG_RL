@@ -64,7 +64,7 @@ def main() -> None:
             continue
         lo = up = math.inf
         for s in g.selections():
-            b = g.h_bounds(s)
+            b = g.h_bounds(s, sharp=False)  # Prop. `prop:three-agent` only (exp07: sharp)
             lo, up = min(lo, b.lower), min(up, b.upper)
         rows_b.append([g.n_selections(), lo / LN2, up / LN2, g.communication_complexity()])
     with open(out / "exp04b.csv", "w", newline="") as fh:

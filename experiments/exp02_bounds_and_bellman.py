@@ -29,7 +29,7 @@ def main() -> None:
     for i in range(N_MDPS):
         M = DeterministicMDP.random(N_STATES, N_ACTIONS, rng)
         env = EpisodicMDP(M, rng.integers(0, 3, size=(N_STATES, N_ACTIONS)), HORIZON)
-        b = h_bounds(M)
+        b = h_bounds(M, sharp=False)  # bounds of Prop. `prop:H-bounds` only (exp07: sharp)
         fr = M.flattening_ranks()
         br_id = aggregated_bellman_rank(env, np.arange(N_STATES))
         br_2 = aggregated_bellman_rank(env, np.arange(N_STATES) % 2)

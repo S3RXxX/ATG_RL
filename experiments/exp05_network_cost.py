@@ -66,7 +66,7 @@ def main() -> None:
         if g.n_selections() > MAX_SEL:
             skipped += 1
             continue
-        lo = min(g.h_bounds(s, unit=False).lower for s in g.selections()) / LN2
+        lo = min(g.h_bounds(s, unit=False, sharp=False).lower for s in g.selections()) / LN2
         rows_b.append(
             [
                 g.n_selections(),

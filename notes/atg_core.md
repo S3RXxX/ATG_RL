@@ -93,7 +93,8 @@ real-valued on non-zero placed tensors, −∞ at 0, respects the leg convention
    (Finite-place functional 𝓟: 𝓟(cT) = 𝓟(T) + λ log|c|_v; arithmetic, out of scope.)
 
 Derived in [ERH]: p(D_S(r)) = W(S) log r for both functionals; folding bound
-p(Σ_{j≤M} T_j) ≤ max_j p(T_j) + W(S) log M (eq. 4.2); H ≥ 0 on non-zero tensors; H = 0
+p(Σ_{j≤M} T_j) ≤ soft_{W(S)}(p(T_j)) ≤ max_j p(T_j) + W(S) log M (eq. 4.2, both
+inequalities verified, ERH `main.tex` l.2305–2312); H ≥ 0 on non-zero tensors; H = 0
 when all legs coincide; H(r×r identity, legs ℓ apart) = ℓ log r.
 
 **Existence** is claimed in [ERH Thm. 4.2], [EUC Thm. 1.1], [ATG Thm. 1.1]. [EUC Thm.

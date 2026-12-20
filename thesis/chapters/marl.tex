@@ -359,3 +359,15 @@ skipped), $\min_\sigma\sum_vc_v\log_2r_v\le C_{\mathrm{bc}}\le C_{\mathrm{p2p}}$
 bounds of \cref{prop:three-agent}(1) never exceeded the cut bound, as (5) requires. The
 cut bound was attained by $C_{\mathrm{p2p}}$ in one game and by $C_{\mathrm{bc}}$ in three.
 \end{remark}
+
+\begin{remark}[Use of the sharper bounds, experiment~07]
+On the first 100 random games of experiment~04, \cref{prop:sharp-bounds} narrowed the
+mean gap between $\min_\sigma$ of the lower and of the upper bound from $0.615$ to $0.563$.
+22 of the 26\,740 optimal selections examined got an exact value. In 8 games the sharp
+upper bound gave $\min_\sigma H(T_\sigma)<\min_\sigma\sum_vc_v\log r_v(\sigma)$. For those
+games the ATG lower bound on distance-weighted communication (\cref{prop:network}(3)) is
+provably strictly weaker than the elementary cut bound (\cref{prop:network}(2)), for every
+geometric functional. This strengthens the reading after \cref{prop:network} from ``adds
+nothing that we can certify'' to ``is sometimes certainly weaker''.
+\end{remark}
+

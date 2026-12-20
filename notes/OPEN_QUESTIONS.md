@@ -47,13 +47,20 @@ evaluations make the plane a spectral space as in [EUC §2]). → Check the defi
 there a quantitative statement (a lemma bounding H for summands at separate points)?
 → Search [ERH] Part II (§§6.x "Additive sharing and its normalization").
 
-**Q10 (partly resolved 2026-12-20).** Two-sided bounds on H(T_f) for arbitrary
-deterministic f are proved from the axioms (thesis Prop. `prop:H-bounds`: contraction,
-unit-tensor, folding, routing, coincident legs; code `atg_rl.rl.bounds`). They bracket
-the exact value on all codes tested. On random 5×2 MDPs (exp02) the median gap is 32% of
-the upper bound. Open: sharper bounds (e.g. restriction to sub-rectangles that are codes,
-Strassen support functionals, asymptotic subrank), and whether the gap is intrinsic,
-i.e. whether different admissible functionals really differ on some T_f.
+**Q10 (improved 2026-12-20; still open).** Prop. `prop:H-bounds` (contraction, unit
+tensor, folding, routing, coincident legs), sharpened by Prop. `prop:sharp-bounds`
+(code `atg_rl.tensor3`): exact splitting into components, soft folding with the first
+inequality of ERH eq. (4.2) over optimised slice partitions, direct sums under
+restriction, movement. Results of exp07 are recorded in the thesis. Proved ceiling:
+every certified lower bound is ≤ κ = Σ_v c_v log r_v. So the remaining gap cannot be
+closed from below without new tools (asymptotic subrank via tensor powers / combinatorial
+degeneration, which go beyond the restriction rules; squaring with our tools gave nothing).
+Open: whether different admissible functionals really differ on some T_f.
+
+**Q18 (open; conjecture `conj:cut-ceiling`).** H(T) ≤ Σ_v c_v log r_v(T) for all tensors
+with three placed legs? True with equality on codes, and strict on direct sums with
+non-proportional rank vectors (Prop. `prop:direct-sum-cut`). If true, H/ln 2 is dominated
+by the cut bound in Prop. `prop:network` for every game.
 
 **Q11 (resolved 2026-12-20 → D6).** Bellman rank uses state-aggregation classes.
 
