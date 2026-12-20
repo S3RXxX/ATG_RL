@@ -11,7 +11,9 @@ f = (f_1..f_H) with greedy policy pi_f,
 and the Bellman rank is max_h rank of the matrix [E(f, pi_{f'}, h)]_{f', f in F}.
 
 They take f and rewards in [0, 1]; ranks are unchanged here (reward scaling preserves the
-spans below, and the open-cone argument works inside the box). Function class (ours): F_phi = { f_h(s, a) = theta_h[phi(s), a] : theta_h in R^{k x A} }
+spans below, and the open-cone argument works inside the box).
+
+Function class (ours): F_phi = { f_h(s, a) = theta_h[phi(s), a] : theta_h in R^{k x A} }
 for an aggregation phi : S -> {0..k-1}.  Greedy policies are exactly the block-constant
 deterministic policies.
 
