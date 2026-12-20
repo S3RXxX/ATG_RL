@@ -1,3 +1,112 @@
 \chapter{Single-agent reinforcement learning}\label{ch:rl}
-To be written (Phase 2). Leg placements are pending a modelling decision
-(\texttt{notes/DECISIONS.md}, D1).
+
+Modelling decisions D1, D4, D5 (\texttt{notes/DECISIONS.md}). Natural logarithms.
+
+\section{Transition tensors of deterministic MDPs}
+
+\begin{definition}[Transition tensor]\label{def:transition-tensor}
+Let $\mathcal S,\mathcal A$ be finite and $f:\mathcal S\times\mathcal A\to\mathcal S$.
+The \emph{transition tensor} of the deterministic MDP $s'=f(s,a)$ is
+$T_f=\sum_{s,a}e_s\otimes e_a\otimes e_{f(s,a)}$, a placed tensor with legs $s,a,s'$ at
+points $x_s,x_a,x_{s'}\in\R^2$. Placement~(a) puts them at the vertices of a unit
+equilateral triangle; placement~(b) puts $x_s=x_a=O$ and $x_{s'}=D=(1,0)$.
+\end{definition}
+
+The flattening $s'\mid(s,a)$ of $T_f$ is the transition matrix
+$P\in\{0,1\}^{(\mathcal S\times\mathcal A)\times\mathcal S}$; its rank is the rank of the
+MDP in the low-rank-MDP sense. Write $r_s,r_a,r_{s'}$ for the ranks of the flattenings
+$s\mid(a,s')$, $a\mid(s,s')$ and $s'\mid(s,a)$; thus $r_{s'}=\operatorname{rank}P$.
+
+\section{Abelian codes and the cut formula}
+
+\begin{definition}[Code tensor {\cite[App.~A]{OAI:ATG}}]\label{def:code}
+For a finite set $J$, finite abelian groups $A_j$ and a subgroup $C\le\prod_{j\in J}A_j$, let
+$T_C=\sum_{c\in C}\bigotimes_{j\in J}e_{c_j}$. For $S\subseteq J$ let $r_C(S)$ be the rank
+of $T_C$ across $S\mid J\setminus S$ ($r_C(S)=1$ on trivial cuts).
+\end{definition}
+
+\begin{claimed}[Gaussian cut formula {\cite[Thm.~A.1]{OAI:ATG}}]\label{cthm:cut}
+For every ordinary spectral system $H$ on a Euclidean flat $\R^d$ and every placement $x$,
+\[
+ H(T_C;x)=\frac{\sqrt{2\pi}}{2}\,\mathbb E_g\int_\R\log r_C\bigl(\{j:g\cdot x_j>t\}\bigr)\,dt,
+ \qquad g\sim N(0,I_d),
+\]
+and $r_C(S)=|\pi_SC|\,|\pi_{J\setminus S}C|/|C|$. The same holds for cosets of $C$.
+\end{claimed}
+
+\begin{lemma}[Planar form]\label{lem:planar-cut}
+Assume \cref{cthm:cut} with $d=2$ and write $u_\theta=(\cos\theta,\sin\theta)$. Then
+\[
+ H(T_C;x)=\frac14\int_0^{2\pi}G(u_\theta)\,d\theta,\qquad
+ G(u)=\int_\R\log r_C\bigl(\{j:u\cdot x_j>t\}\bigr)\,dt .
+\]
+\end{lemma}
+\begin{proof}
+For $\rho>0$ the substitution $t=\rho t'$ gives $G(\rho u)=\rho\,G(u)$. Write
+$g=\rho u_\theta$; for $g\sim N(0,I_2)$, $\rho$ and $\theta$ are independent, $\theta$ is
+uniform on $[0,2\pi)$ and $\mathbb E\rho=\sqrt{\pi/2}$. Hence
+$\mathbb E\,G(g)=\sqrt{\pi/2}\cdot\frac1{2\pi}\int_0^{2\pi}G(u_\theta)\,d\theta$, and
+$\frac{\sqrt{2\pi}}2\sqrt{\frac\pi2}\frac1{2\pi}=\frac14$.
+\end{proof}
+
+\begin{proposition}[Codes on three points]\label{prop:triangle}
+Assume \cref{cthm:cut}. Let the coordinates of $C$ be placed at three points
+$x_1,x_2,x_3\in\R^2$ (several coordinates may share a point), let $J_v$ be the coordinates
+at $x_v$ and $r_v=r_C(J_v)$. Then
+\[
+ H(T_C;x)=\sum_{v=1}^3c_v\log r_v,\qquad
+ c_v=\tfrac12\bigl(|x_v-x_w|+|x_v-x_z|-|x_w-x_z|\bigr),
+\]
+where $\{v,w,z\}=\{1,2,3\}$. The $c_v$ are nonnegative and $\sum_vc_v=\tfrac12\operatorname{per}(\conv\{x_1,x_2,x_3\})$.
+\end{proposition}
+\begin{proof}
+Fix $u$ and put $p_v=u\cdot x_v$, ordered $p_{(1)}\le p_{(2)}\le p_{(3)}$. For
+$t\in(p_{(1)},p_{(2)})$ the set $\{j:u\cdot x_j>t\}$ is $J\setminus J_{(1)}$; for
+$t\in(p_{(2)},p_{(3)})$ it is $J_{(3)}$; otherwise it is $\emptyset$ or $J$, where
+$\log r_C=0$. Since $r_C(S)=r_C(J\setminus S)$,
+\[
+ G(u)=(p_{(2)}-p_{(1)})\log r_{(1)}+(p_{(3)}-p_{(2)})\log r_{(3)}
+     =\sum_v\ell_v(u)\log r_v,
+\]
+with $\ell_v(u)=\frac12(|p_v-p_w|+|p_v-p_z|-|p_w-p_z|)$: this equals the distance from $p_v$
+to the middle value if $v$ is extreme and $0$ if $v$ is the middle one. Finally
+$\int_0^{2\pi}|u_\theta\cdot y|\,d\theta=4|y|$ for $y\in\R^2$, so \cref{lem:planar-cut}
+gives $\frac14\int_0^{2\pi}\ell_v(u_\theta)\,d\theta=c_v$. Nonnegativity is the triangle
+inequality, and summing the $c_v$ gives half the sum of the three side lengths, which is
+$\frac12\operatorname{per}(\conv\{x_1,x_2,x_3\})$ (also when the points are collinear,
+the segment counting twice).
+\end{proof}
+
+\begin{corollary}[Transition tensors that are codes]\label{cor:mdp-code}
+Assume \cref{cthm:cut}. Let $\mathcal S=\mathbb Z/n$, $\mathcal A=\mathbb Z/m$ and
+$f(s,a)=\alpha s+\beta a+\gamma\pmod n$ with $\beta m\equiv0\pmod n$. Then $T_f$ is (a
+coset of) a code, and
+\begin{enumerate}
+\item under placement (a), $H(T_f)=\tfrac12\bigl(\log r_s+\log r_a+\log\operatorname{rank}P\bigr)$;
+\item under placement (b), $H(T_f)=\log\operatorname{rank}P$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$\{(s,a,\alpha s+\beta a):s,a\}$ is the image of the homomorphism
+$(s,a)\mapsto(s,a,\alpha s+\beta a)$, well defined because $\beta m\equiv0$; translating
+the last coordinate by $\gamma$ gives a coset. For a code tensor the rank across a cut is
+$r_C$ by \cref{cthm:cut}. Apply \cref{prop:triangle}: for the unit equilateral triangle
+every $c_v=\frac12$; for placement (b), $c_{s'}=1$ and $c_s=c_a=0$.
+\end{proof}
+
+\begin{remark}[Reading of \cref{cor:mdp-code}]
+On this class, the ATG functional reduces to a known quantity. Placement (b) gives exactly
+the logarithm of the low-rank-MDP rank. Placement (a) gives the average of the three log
+flattening ranks; the placement only chooses the weights. Hence, for codes with three
+placed legs, the ATG cost says nothing that the three flattening ranks do not, which is a
+negative answer to RQ2 for this class. With four or more placed legs (e.g.\ factored states)
+more cuts enter and \cref{prop:triangle} no longer applies. Any new information must come from tensors that are not codes, where
+\cref{cthm:cut} does not apply and $H$ is not known to be computable.
+\end{remark}
+
+\begin{remark}[Examples, checked in \texttt{tests/test\_codes.py}]
+For $s'=s+a$ on $\mathbb Z/n$ all three ranks equal $n$, so placement (a) gives
+$\frac32\log n$, the value of a shared $n$-valued label on the triangle (over $\mathbb C$ the
+two tensors are equivalent by a discrete Fourier transform). For $s'=s$, $r_a=1$ and
+$H=\log n$: a wire from $s$ to $s'$ and a free action leg.
+\end{remark}
