@@ -4,17 +4,14 @@ Format: **Qn (status)** question — what would settle it.
 
 ## Sources and access
 
-**Q0 (blocked).** Eto's introduction (DOI 10.13140/RG.2.2.23921.52327) and the abc
-companion, and their hexagonmath.org mirrors (2612.01637, 2612.01760), cannot be reached:
-`doi.org`, `www.researchgate.net`, `hexagonmath.org` are refused by the environment's
-network policy (2026-12-20). Their existence and content are unverified.
-→ Either allow those hosts, or download the PDFs into `notes/papers/`.
-Nothing in `atg_core.md` depends on them: all definitions so far come from `openai/math`.
+**Q0 (resolved 2026-12-20).** Eto's two Hexagon preprints were downloaded from
+hexagonmath.org into `notes/papers/` (PDFs gitignored). The ResearchGate record behind the
+DOI refuses automated access; not needed, the Hexagon copy is the same title and author.
+Remaining: read [ETO] in full as a cross-check of `atg_core.md` (it is a secondary source).
 
-**Q0b (blocked).** `cache.mathlib.org` (Mathlib's prebuilt binaries) is refused, so Mathlib
-is built from source. Works, but slow (first build ≈ tens of minutes, and CI will be
-slow too). → Allow the host, or accept the cost. CI uses `leanprover/lean-action`, which
-does fetch the cache on GitHub's runners.
+**Q0b (resolved 2026-12-20).** `cache.mathlib.org` is now allowed in this repo's cloud
+environment ("ATG_RL"), so `lake exe cache get` can fetch Mathlib binaries. CI uses
+`leanprover/lean-action` with the cache (green on GitHub).
 
 ## Phase 1 (extraction)
 
