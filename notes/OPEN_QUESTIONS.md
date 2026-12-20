@@ -47,15 +47,20 @@ evaluations make the plane a spectral space as in [EUC §2]). → Check the defi
 there a quantitative statement (a lemma bounding H for summands at separate points)?
 → Search [ERH] Part II (§§6.x "Additive sharing and its normalization").
 
-**Q10 (open; Phase 2 next).** For deterministic MDPs that are not codes (almost all: 1 in
-2000 random 4×2 MDPs is affine, exp01), H is not determined. Bounds available from the
-axioms (ours, to be proved in thesis): upper, T_f is a restriction of the wires s→s′ and
-a→s′ followed by a local map at s′, so H ≤ |x_s−x_{s′}| log|S| + |x_a−x_{s′}| log|A|;
-lower, the movement bound (4.1) against the collapsed placement. How tight are they?
+**Q10 (partly resolved 2026-12-20).** Two-sided bounds on H(T_f) for arbitrary
+deterministic f are proved from the axioms (thesis Prop. `prop:H-bounds`: contraction,
+unit-tensor, folding, routing, coincident legs; code `atg_rl.rl.bounds`). They bracket
+the exact value on all codes tested. On random 5×2 MDPs (exp02) the median gap is 32% of
+the upper bound. Open: sharper bounds (e.g. restriction to sub-rectangles that are codes,
+Strassen support functionals, asymptotic subrank), and whether the gap is intrinsic,
+i.e. whether different admissible functionals really differ on some T_f.
 
-**Q11 (open; Phase 2 next).** Bellman rank (D2) depends on a function class and a policy
-class. Which classes for tabular deterministic MDPs? (With all Q-functions, it is at most
-|S|; a meaningful comparison needs a restricted class.) → Needs a decision.
+**Q11 (resolved 2026-12-20 → D6).** Bellman rank uses state-aggregation classes.
+
+**Q12 (open).** Verify the definition of Bellman rank (average Bellman error E(f, π, h),
+roll-in convention, a_{h+1} ~ π_f) against Jiang et al., ICML 2017. arxiv.org and
+proceedings.mlr.press are not reachable from the current environment. → Allow one of
+them, or put the PDF in `notes/papers/`.
 
 ## Lean
 

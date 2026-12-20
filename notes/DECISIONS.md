@@ -51,3 +51,8 @@ held on a set whose hull contains the reader.
 s′ = f(s,a), as label tensors, and (b) group-structured dynamics (abelian codes, via the
 Gaussian cut formula [ATG App. A, Thm. A.1]). (c) general stochastic P (bounds only) later.
 
+**D6 [decided by user, 2026-12-20] Bellman rank function class: state aggregation.**
+F_φ = {f_h(s,a) = θ_h[φ(s), a]} for an aggregation φ : S → [k], episodic deterministic
+MDPs with a fixed initial state, greedy policies with a tie rule depending only on the
+action values. Implemented exactly in `atg_rl.rl.bellman` (thesis Prop. `prop:bellman`).
+Links to D4: the same aggregations can serve as coarsening maps.
