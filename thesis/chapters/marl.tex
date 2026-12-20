@@ -101,3 +101,156 @@ Over 403 random games ($|X|=|Y|\in\{2,3,4\}$, two actions each, payoffs in $\{0,
 always held. Equality held in 138/150, 79/150 and 36/103 games for $n=2,3,4$, and the gap
 was at most one bit.
 \end{remark}
+
+\section{Three agents on a triangle}\label{sec:three-agents}
+
+Decision D8: three agents at the vertices of a triangle, each with its input and action
+legs at its own vertex (placement D7). The comparison is with deterministic
+number-in-hand \emph{blackboard} communication. Indices $i\in\{0,1,2\}$; for a vertex
+$z$, $\{v,w\}$ denotes the other two.
+
+\begin{definition}[Three-agent game and placed policy tensor]\label{def:three-game}
+Let $X_i,A_i$ be finite and $u:\prod_iX_i\times\prod_iA_i\to\R$. Agent $i$ observes
+$x_i$ and plays $a_i$. $\mathrm{Opt}(x)=\arg\max_au(x,a)$ for $x=(x_0,x_1,x_2)$, and an
+optimal selection is $\sigma=(\sigma_0,\sigma_1,\sigma_2)$ with $\sigma(x)\in\mathrm{Opt}(x)$. Put
+$V_i=\Q^{X_i\times A_i}$ and
+\[
+ T_\sigma=\sum_x\bigotimes_{i}e_{(x_i,\sigma_i(x))}\in V_0\otimes V_1\otimes V_2,
+\]
+with $V_i$ at the point $P_i$. The $P_i$ are distinct, $d_{ij}=|P_i-P_j|$,
+$S=\{P_0,P_1,P_2\}$, $W=W(S)$ ($=\frac12(d_{01}+d_{02}+d_{12})$ by \cref{prop:perimeter}).
+Let $r_i$ be the rank of $T_\sigma$ across $V_i\mid V_v\otimes V_w$, and $R(T_\sigma)$ its
+tensor rank.
+\end{definition}
+
+\begin{definition}[Blackboard protocol]\label{def:blackboard}
+A deterministic blackboard protocol is a binary tree. Each internal node belongs to one
+agent, whose bit depends only on its own input and the bits sent so far; every bit is
+seen by all agents. At a leaf each agent outputs an action that depends only on its own
+input and the transcript. The protocol solves $u$ if the joint output lies in
+$\mathrm{Opt}(x)$ for every $x$. $D_{\mathrm{bb}}(u)$ is the least depth of such a protocol.
+\end{definition}
+
+\begin{lemma}[Spaces of rank-one matrices]\label{lem:rank-one-space}
+Let $L\subseteq V\otimes V'$ be a linear space of matrices of rank at most one. Then
+$L\subseteq a\otimes V'$ for some $a\in V$ or $L\subseteq V\otimes b$ for some $b\in V'$.
+\end{lemma}
+\begin{proof}
+If $L=0$ there is nothing to prove. Fix $0\ne M=a\otimes b\in L$. For $N=c\otimes d\in L$ with
+$c\not\parallel a$ and $d\not\parallel b$, the matrix $M+N$ has rank $2$, which is
+impossible. So every nonzero element of $L$ has its column parallel to $a$ or its row
+parallel to $b$. Suppose $L\not\subseteq a\otimes V'$, and pick $N=c\otimes b\in L$ with
+$c\not\parallel a$. Let $0\ne P=e\otimes f\in L$. If $e\not\parallel a$ then $f\parallel b$ by the
+above. If $e\parallel a$, then $e\not\parallel c$, and the same argument applied to $N$ and $P$
+gives $f\parallel b$. Hence $L\subseteq V\otimes b$.
+\end{proof}
+
+\begin{proposition}[Three agents]\label{prop:three-agent}
+Let $H$ be any geometric tensor functional obeying \cite[\S\S4.1--4.2]{OAI:ERH}, and let
+$\sigma$ be an optimal selection. Logarithms are natural; ranks are over $\Q$.
+\begin{enumerate}
+\item (Lower bounds.) For every $z$ and every covector $\xi$ on $V_z$,
+ $H(T_\sigma)\ge d_{vw}\log\operatorname{rank}(T_\sigma\times_z\xi)$. If coordinate
+ projections at the three points restrict $T_\sigma$ to the unit tensor $\langle r\rangle$,
+ then $H(T_\sigma)\ge W\log r$.
+\item (Upper bounds.) $H(T_\sigma)\le W\log R(T_\sigma)$; for every $z$,
+ $H(T_\sigma)\le d_{vw}\log\min(r_v,r_w)+W\log r_z$; and for every $p\in\R^2$,
+ $H(T_\sigma)\le\sum_i|P_i-p|\log r_i$.
+\item (Protocols.) If a blackboard protocol of depth $c$ solves $u$, its induced selection
+ $\sigma$ has $R(T_\sigma)\le2^c$, hence $r_i\le2^c$ for all $i$, and
+ \[\min_\sigma H(T_\sigma)\le W\,(\ln2)\,D_{\mathrm{bb}}(u).\]
+\item (Zero communication.) The following are equivalent: (a) $D_{\mathrm{bb}}(u)=0$;
+ (b) some optimal selection has the form $\sigma(x)=(g_0(x_0),g_1(x_1),g_2(x_2))$;
+ (c) $\min_\sigma H(T_\sigma)=0$.
+\item (Codes.) Assume \cref{cthm:cut}. If, for some identification of each $X_i$ and
+ $A_i$ with a finite abelian group, the support of $T_\sigma$ is a coset of a subgroup,
+ then $H(T_\sigma)=\sum_ic_i\log r_i$ with $c_i$ as in \cref{prop:triangle}; on the unit
+ equilateral triangle $H(T_\sigma)=\frac12\sum_i\log r_i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We use the rules (R), (A), (M), (D), (F) and the leg conventions listed in the proof of
+\cref{prop:H-bounds}.
+
+(1) As (1) and (2) of \cref{prop:H-bounds}: contracting $V_z$ with $\xi$ is a local map at
+$P_z$ and leaves a matrix with legs at $P_v,P_w$; projections onto coordinates are local
+maps, and the unit tensor $\langle r\rangle$ at $S$ is $D_S(r)$.
+
+(2) Write $T_\sigma=\sum_{k\le R}p_k\otimes q_k\otimes s_k$ with $R=R(T_\sigma)$. The local maps
+$e_k\mapsto p_k$ at $P_0$, $e_k\mapsto q_k$ at $P_1$, $e_k\mapsto s_k$ at $P_2$ send $D_S(R)$
+to $T_\sigma$, so (R) and (D) give $H(T_\sigma)\le W\log R$.
+For the other two bounds, let $U_i\subseteq V_i$ be the column space of the flattening at
+$i$, $\dim U_i=r_i$. Then $T_\sigma\in U_i\otimes(\bigotimes_{j\ne i}V_j)$ for each $i$, hence
+$T_\sigma\in U_0\otimes U_1\otimes U_2$. Choose isomorphisms $\beta_i:\Q^{r_i}\to U_i$ and
+linear maps $\pi_i:V_i\to\Q^{r_i}$ with $\pi_i|_{U_i}=\beta_i^{-1}$. Then
+$T'=(\otimes_i\pi_i)T_\sigma$ satisfies $(\otimes_i\beta_i)T'=T_\sigma$, so by (R)
+$H(T')=H(T_\sigma)$. Folding: $T'=\sum_{l\le r_z}T'_l$ with $T'_l$ the slice
+$T'(\cdot,\cdot,e_l^*)$ at $P_v,P_w$ tensored with $e_l$ at $P_z$. Each slice is a matrix
+in $\Q^{r_v}\otimes\Q^{r_w}$, of rank at most $\min(r_v,r_w)$; by the vector-leg
+convention and (M), $H(T'_l)\le d_{vw}\log\min(r_v,r_w)$ (zero slices may be dropped from
+the sum). Now apply (F) with $r_z$ summands. Routing: as in (4) of \cref{prop:H-bounds},
+the product of the wires $D_{\{P_i,p\}}(r_i)$ has value $\sum_i|P_i-p|\log r_i$ by (A) and
+(D), and the covector $e_j\otimes e_k\otimes e_l\mapsto T'[j,k,l]$ at $p$ maps it to $T'$.
+
+(3) Every node restricts the set of possible inputs of its owner only, so by induction
+on the depth the inputs reaching a node form a box $B^\tau_0\times B^\tau_1\times B^\tau_2$;
+the boxes of the leaves partition $\prod_iX_i$, and there are at most $2^c$ leaves. At
+leaf $\tau$ agent $i$ outputs $g_i^\tau(x_i)$, and the induced selection is optimal
+because the protocol solves $u$. Put $p^\tau_i=\sum_{x_i\in B_i^\tau}e_{(x_i,g_i^\tau(x_i))}$.
+Exactly one leaf contains each $x$, so, as in \cref{prop:logrank-comm}(2),
+$T_\sigma=\sum_\tau p^\tau_0\otimes p^\tau_1\otimes p^\tau_2$ and $R(T_\sigma)\le2^c$. Flattening
+ranks are at most the tensor rank. Apply (2) to an optimal protocol.
+
+(4) (a)$\Rightarrow$(b): a depth-0 protocol is a single leaf. (b)$\Rightarrow$(c): then
+$T_\sigma=p_0\otimes p_1\otimes p_2$ with $p_i=\sum_{x_i}e_{(x_i,g_i(x_i))}$, so $H\le W\log1=0$ by
+(2); and contracting each $V_i$ with a covector $\eta_i$, $\eta_i(p_i)=1$, gives the scalar
+$1$, so $H\ge0$ by (R). (c)$\Rightarrow$(a): let $H(T_\sigma)=0$. We show that $T_\sigma$ has
+rank one. Otherwise some $r_i\ge2$, since if all $r_i=1$ then $T_\sigma\in U_0\otimes U_1\otimes U_2$
+with one-dimensional $U_i$. Say $r_0\ge2$ and let $L=\{T_\sigma\times_2\xi\}\subseteq V_0\otimes V_1$.
+If $L$ contains a matrix of rank $\ge2$, (1) gives $H\ge d_{01}\log2>0$. Otherwise, by
+\cref{lem:rank-one-space}, $L\subseteq a\otimes V_1$ or $L\subseteq V_0\otimes b$. Since
+$T_\sigma=\sum_l(T_\sigma\times_2e_l^*)\otimes e_l$, the first case gives
+$T_\sigma\in a\otimes V_1\otimes V_2$ and $r_0=1$, a contradiction. In the second case
+$T_\sigma=\sum_lm_l\otimes b\otimes e_l$, and contracting $V_1$ with $\eta$, $\eta(b)=1$, gives
+the matrix $\sum_lm_l\otimes e_l$ with legs at $P_0,P_2$, whose rank is $r_0\ge2$; so
+$H\ge d_{02}\log2>0$, again a contradiction. Hence $T_\sigma$ has rank one, its support is a
+box $U_0\times U_1\times U_2$, and as in \cref{prop:logrank-comm}(3) each fibre
+$\{a_i:(x_i,a_i)\in U_i\}$ is a singleton $\{g_i(x_i)\}$. Then $\sigma=(g_0,g_1,g_2)$ and the
+depth-0 protocol outputting $g_i(x_i)$ solves $u$.
+
+(5) Group coordinates as in \cref{prop:triangle}: the coordinates $x_i,a_i$ sit at $P_i$.
+\cref{cthm:cut} applies to cosets, and the rank across $J_i$ is $r_i$.
+\end{proof}
+
+\begin{remark}[Reading of \cref{prop:three-agent}]
+Part (3) is the RQ3 direction for three agents: $D_{\mathrm{bb}}(u)\ge\min_\sigma H(T_\sigma)/(W\ln2)$.
+Unlike the two-agent case, $H$ is not determined by a single rank, and the constant is
+$W$, the price of one shared label at all three vertices.
+Examples on the unit triangle ($W=\frac32$), each with a unique optimum, $|X_i|=|A_i|=2$:
+\begin{itemize}
+\item \emph{Broadcast} ($a_i=x_0$ for all $i$): $T_\sigma$ is equivalent to $\langle2\rangle$, so
+ $H=\frac32\log2$, and $D_{\mathrm{bb}}=1$. The bound in (3) is attained.
+\item \emph{Cycle} ($a_0=x_1$, $a_1=x_2$, $a_2=x_0$): $T_\sigma$ is three wires, $H=3\log2$
+ (by (5), all $r_i=4$), and $D_{\mathrm{bb}}=3$. Here $H/\ln2$ is the number of bits each
+ sent along one unit edge, below $W\,D_{\mathrm{bb}}=4.5$.
+\item \emph{Parity to one agent} ($a_0=a_1=0$, $a_2=x_0\oplus x_1$): $D_{\mathrm{bb}}=2$, but all
+ $r_i=2$ and $H=\frac32\log2$ by (5). Over $\Q$ the tensor
+ $\sum_{a,b}e_a\otimes e_b\otimes e_{a\oplus b}$ is equivalent to $\langle2\rangle$ (Fourier
+ transform on $\mathbb Z/2$). Over $\mathbb F_2$ it is not: its slices at the third leg span
+ matrices of ranks $2,2,1$, those of $\langle2\rangle$ ranks $1,1,2$. So the value is
+ field-dependent, and here $H/\ln2=1.5<D_{\mathrm{bb}}=2$.
+\end{itemize}
+The cycle and the broadcast suggest that $H$ prices a bit sent along an edge at the edge
+length and a broadcast bit at $W$. A blackboard bit costs one unit in both cases. A
+comparison with distance-weighted point-to-point communication is open (Q15).
+\end{remark}
+
+\begin{remark}[Numerical observation, experiment~04]
+(A) Over all $512$ affine games over $\mathbb Z/2$ ($a_i=\sum_jA_{ij}x_j$),
+$H/\ln2\in\{0,1,1.5,2,2.5,3\}$ and $H\le W(\ln2)D_{\mathrm{bb}}$ always. $H$ is not a function of
+$D_{\mathrm{bb}}$: the pairs $(H/\ln2,D_{\mathrm{bb}})$ were $(1.5,1)$ in 24 games and $(1.5,2)$ in 24.
+(B) Over 200 random games ($|X_i|=|A_i|=2$, payoffs in $\{0,1,2\}$, at most 512
+optimal selections; 739 games skipped), the minimum over $\sigma$ of the best lower bound
+of (1) was at most $W\,D_{\mathrm{bb}}$ bits, as (3) requires, with $D_{\mathrm{bb}}\in\{1,2,3\}$.
+\end{remark}

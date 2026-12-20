@@ -61,15 +61,27 @@ i.e. whether different admissible functionals really differ on some T_f.
 and 5 (text l.248, 255–259, 336–343 of `pdftotext` output) and PMLR 70:1704–1713 listing.
 Matches the implementation; see thesis remark after Def. `def:bellman`.
 
-**Q13 (open; Phase 3).** With two agents ATG = log-rank bound (Prop.
-`prop:logrank-comm`). Geometry only matters with ≥ 3 points: three agents on a
-triangle, or two agents plus a point for the environment state or a coordinator. Which
-first? For three agents the analogue of D(u) is multiparty number-in-hand
-communication, and the cut ranks are the flattening ranks across each agent.
+**Q13 (resolved → D8, 2026-12-20).** User chose three agents on a triangle. Result:
+thesis Prop. `prop:three-agent` (bounds; D_bb ≥ min_σ H/(W ln 2); zero-communication
+equivalence; exact value for coset supports). Two agents plus an environment/coordinator
+point remains possible later.
 
 **Q14 (open).** Verify from Kushilevitz–Nisan (1997) the public-coin O(1) protocol for
 equality cited in the remark after Prop. `prop:logrank-comm`, and the log-rank lower bound
 attribution (Mehlhorn–Schmidt 1982).
+
+**Q15 (open; Phase 3).** Point-to-point communication with cost = Σ (bits × edge length).
+In the cycle game H/ln 2 = 3 = that cost; in the broadcast game H/ln 2 = W = 1.5 < 2 (two
+unit edges); in parity-to-one-agent H/ln 2 = 1.5 < 2. Is H/ln 2 ≤ the least distance-weighted
+point-to-point cost in general? Not yet stated as a conjecture; private-channel protocols do
+not have box-shaped leaves, so the proof of Prop. `prop:three-agent`(3) does not transfer.
+Modelling choice for the user (rule 6) if pursued.
+
+**Q16 (open).** Field. Our ranks are over Q. ATG says the spectral systems exist over any field
+([ATG] `main.tex` l.7018–7019). The parity tensor Σ e_a⊗e_b⊗e_{a⊕b} is equivalent to the unit
+tensor ⟨2⟩ over Q but not over F_2, so values of non-code tensors and of codes under
+Thm. A.1 may depend on the characteristic (the cut ranks |π_S C||π_{J∖S}C|/|C| do not).
+Which field should the thesis fix? Q is used throughout so far.
 
 ## Lean
 

@@ -57,9 +57,14 @@ MDPs with a fixed initial state, greedy policies with a tie rule depending only 
 action values. Implemented exactly in `atg_rl.rl.bellman` (thesis Prop. `prop:bellman`).
 Links to D4: the same aggregations can serve as coarsening maps.
 
-**D7 [proposed by Claude, awaiting user confirmation, 2026-12-20] Placement for two-agent
-games.** Each agent's input leg and action leg sit at that agent's point (P1, P2), at
-distance l. Rationale: an agent's local map acts exactly on what it observes and controls,
+**D7 [decided: proposed by Claude, confirmed by user, 2026-12-20] Placement for agents.** Each agent's input leg and action leg sit at that agent's point (P1, P2), at
+distance l (two agents; for three agents see D8). Rationale: an agent's local map acts exactly on what it observes and controls,
 so tensor restriction = local computation. Consequence: T_σ is a matrix and H = l log rank
 (thesis Prop. `prop:logrank-comm`).
+
+**D8 [decided by user, 2026-12-20] Three agents on a triangle.** Agent i at vertex P_i of a
+triangle (unit equilateral by default), with its input and action legs (D7). Compared first
+with deterministic number-in-hand *blackboard* communication (every bit is seen by all
+agents), the direct extension of D3. A point-to-point (private channel) model is the
+alternative; see Q15.
 
