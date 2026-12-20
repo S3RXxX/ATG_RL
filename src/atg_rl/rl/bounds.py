@@ -102,9 +102,14 @@ class HBounds:
 
 
 def h_bounds(
-    mdp: DeterministicMDP, points: np.ndarray = UNIT_TRIANGLE, seed: int = 0, matching: bool = True
+    mdp: DeterministicMDP,
+    points: np.ndarray = UNIT_TRIANGLE,
+    seed: int = 0,
+    matching: bool = True,
+    sharp: bool = True,
 ) -> HBounds:
-    """Lower and upper bounds on H(T_f) valid for every geometric tensor functional."""
+    """Lower and upper bounds on H(T_f) valid for every geometric tensor functional.
+    With ``sharp`` the bounds of thesis Prop. `prop:sharp-bounds` are added."""
     xs, xa, xz = np.asarray(points, float).reshape(3, 2)
     W = mean_width(np.array([xs, xa, xz]))
     T = mdp.transition_tensor()
@@ -145,4 +150,10 @@ def h_bounds(
             upper[f"matrix across {name}"] = exact
     route, _ = _fermat_route([xs, xa, xz], [log(nS), log(nA), log(len(image))])
     upper["route via Fermat point"] = route
+    if sharp and len({tuple(map(float, p)) for p in (xs, xa, xz)}) == 3:
+        from ..tensor3 import bounds3
+
+        b3 = bounds3({(s, a, int(f[s, a])) for s in range(nS) for a in range(nA)}, points, seed)
+        lower["direct sums (sharp)"] = b3.lower
+        upper["components + soft fold (sharp)"] = b3.upper
     return HBounds(max(lower.values()), min(upper.values()), lower, upper)

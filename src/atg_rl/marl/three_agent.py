@@ -26,6 +26,7 @@ from ..geometry import mean_width
 from ..placed_tensor import NotDetermined
 from ..rl.bounds import HBounds, _fermat_route, _generic_contraction_rank
 from ..rl.tabular import UNIT_TRIANGLE
+from ..tensor3 import bounds3
 
 __all__ = ["ThreeAgentGame", "max_unit_restriction"]
 
@@ -129,8 +130,11 @@ class ThreeAgentGame:
         P = np.asarray(points, float).reshape(3, 2)
         return cut_formula_H(code, np.repeat(P, 2, axis=0))
 
-    def h_bounds(self, sigma, points=UNIT_TRIANGLE, seed: int = 0, unit: bool = True) -> HBounds:
-        """Bounds of Proposition `prop:three-agent` (valid for every geometric functional)."""
+    def h_bounds(
+        self, sigma, points=UNIT_TRIANGLE, seed: int = 0, unit: bool = True, sharp: bool = True
+    ) -> HBounds:
+        """Bounds of Propositions `prop:three-agent` and, with ``sharp``, `prop:sharp-bounds`
+        (valid for every geometric functional)."""
         P = np.asarray(points, float).reshape(3, 2)
         W = mean_width(P)
         T = self.tensor(sigma)
@@ -148,6 +152,10 @@ class ThreeAgentGame:
             lower["unit tensor"] = W * log(max_unit_restriction(self.support(sigma)))
         route, _ = _fermat_route(P, [log(k) for k in r])
         upper["route via Fermat point"] = route
+        if sharp:
+            b3 = bounds3(self.support(sigma), P, seed=seed)
+            lower["direct sums (sharp)"] = b3.lower
+            upper["components + soft fold (sharp)"] = b3.upper
         code = self.as_code(sigma)
         if code is not None:
             exact = cut_formula_H(code, np.repeat(P, 2, axis=0))
