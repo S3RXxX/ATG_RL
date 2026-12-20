@@ -21,7 +21,7 @@ raises `NotDetermined` outside shared labels. No heuristic H. 2026-12-20.
 **D0d [decided, technical] Lean in ℝ × ℝ with discrete measures**, minimal Mathlib imports,
 Mathlib `v4.37.1` (Lean 4.37.1). 2026-12-20.
 
-## Pending: need the user's decision before Phase 2–3
+## Modelling decisions for Phase 2–3
 
 **D1 [decided by user, 2026-12-20] Placement of legs for P(s′|s,a).**
 Start with s, a, s′ at the three vertices of a unit equilateral triangle (as the sources
@@ -44,5 +44,3 @@ replaced by chosen coarsening maps).
 s′ = f(s,a), as label tensors, and (b) group-structured dynamics (abelian codes, via the
 Gaussian cut formula [ATG App. A, Thm. A.1]). (c) general stochastic P (bounds only) later.
 
-(Options for each are listed in the Session 1 report and will be recorded here once
-chosen.)
