@@ -81,6 +81,12 @@ tensor ⟨2⟩ over Q but not over F_2, so values of non-code tensors and of cod
 Thm. A.1 may depend on the characteristic (the cut ranks |π_S C||π_{J∖S}C|/|C| do not).
 Which field should the thesis fix? Q is used throughout so far.
 
+**Q17 (open; Phase 4).** Greedy placement (D11) answers RQ4 negatively: it is exactly weak
+IGM (thesis Prop. `prop:igm`) and is blind to the VDN/QMIX representability gaps. Placing
+Q itself or exp(βQ) (options (b)/(c)) could see those gaps; not pursued unless the user asks.
+Also open: multi-step tables (histories grow with t) and n > 3 agents (the zero-communication
+equivalence for H is proved only for n ≤ 3).
+
 ## Lean
 
 **Q7 (open).** Mechanize W for a general finite measure on the circle (integrals), and

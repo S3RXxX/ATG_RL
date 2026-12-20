@@ -80,3 +80,11 @@ W(Q): d_ij for point-to-point, W(S) for a broadcast (optional variant). Rational
 exactly the ATG price of a shared label on Q, so the cost of a protocol is the value of
 the message tensors it uses. Adaptive schedules (who speaks next depends on the inputs)
 are not covered; for blackboard they are (Prop. `prop:three-agent`(3)).
+
+**D11 [decided by user, 2026-12-20; details proposed by Claude] Phase 4 placement: greedy-
+action tensor.** For a joint action-value table Q(τ, u) with local histories τ_i, place
+the greedy tensor T_σ of an argmax selection σ, exactly as in Phase 3 (Q is the common
+payoff, τ_i the private input of agent i). Details (ours): one-step tables; QMIX mixing
+f_τ may depend on the joint history (the most permissive reading of "state" in [QMIX
+Sec. 4]); IGM in two forms, strong (= [QTRAN Def. 1], set equality) and weak (some tuple of
+local greedy choices is jointly optimal).

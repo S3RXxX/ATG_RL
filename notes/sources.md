@@ -53,6 +53,19 @@ issues."). Treat every ATG statement as *claimed*.
   (2017) (listing checked on proceedings.mlr.press/v70); arXiv:1610.09512 (authors, title
   checked). **Read:** Defs. 1–5 (CDP, average Bellman error, Bellman rank), the tabular
   factorization (pdf text l.1595). Local copy not kept.
+- P. Sunehag, G. Lever, A. Gruslys, W. M. Czarnecki, V. Zambaldi, M. Jaderberg, M. Lanctot,
+  N. Sonnerat, J. Z. Leibo, K. Tuyls, T. Graepel, *Value-Decomposition Networks For
+  Cooperative Multi-Agent Learning*, arXiv:1706.05296v1 (authors, title checked on the pdf).
+  **Read:** Sec. 3, additive form Q ≈ Σ_i Q̃_i(h_i, a_i). AAMAS 2018 version not checked.
+- T. Rashid, M. Samvelyan, C. Schroeder de Witt, G. Farquhar, J. Foerster, S. Whiteson,
+  *QMIX*, Proc. 35th ICML, PMLR 80:4295–4304 (2018) (proceedings page checked);
+  arXiv:1803.11485v2. **Read:** Sec. 4, eqs. (4) (argmax consistency) and (5)
+  (∂Q_tot/∂Q_a ≥ 0); mixing weights from hypernetworks of the state s.
+- K. Son, D. Kim, W. J. Kang, D. Hostallero, Y. Yi, *QTRAN*, Proc. 36th ICML, PMLR
+  97:5887–5896 (2019) (proceedings page checked); arXiv:1905.05408v1. **Read:** Sec. 2.2,
+  Def. 1 (IGM); Sec. 2.3 (additivity/monotonicity sufficient); Sec. 3.5, Table 1(a), the
+  payoff matrix [[8,−12,−12],[−12,0,0],[−12,0,0]].
+  Local pdf copies were used only in the session scratchpad.
 
 
 All **unverified** (from memory; to be checked against the publications before any
@@ -64,8 +77,6 @@ citation enters `thesis/`):
 - C. Jin, Z. Yang, Z. Wang, M. I. Jordan, *Provably efficient reinforcement learning with linear function approximation*, COLT 2020. (linear MDPs)
 - D. S. Bernstein, R. Givan, N. Immerman, S. Zilberstein, *The complexity of decentralized control of Markov decision processes*, Math. Oper. Res. 27(4), 2002.
 - C. Guestrin, D. Koller, R. Parr, *Multiagent planning with factored MDPs*, NeurIPS 2001. (coordination graphs)
-- P. Sunehag et al., *Value-decomposition networks for cooperative multi-agent learning*, AAMAS 2018. (VDN)
-- T. Rashid et al., *QMIX: monotonic value function factorisation for deep multi-agent reinforcement learning*, ICML 2018.
 - J. Wang et al., *QPLEX: duplex dueling multi-agent Q-learning*, ICLR 2021.
 - A. C.-C. Yao, *Some complexity questions related to distributive computing*, STOC 1979.
 - E. Kushilevitz, N. Nisan, *Communication Complexity*, Cambridge University Press, 1997.

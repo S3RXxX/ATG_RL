@@ -1,0 +1,113 @@
+\chapter{Function approximation: factored value functions}\label{ch:fa}
+
+Decision D11 (\texttt{notes/DECISIONS.md}): for a joint action-value table we place its
+greedy-action tensor, so the together/separately distinction is the one of
+\cref{ch:marl}. Throughout, $n\in\{2,3\}$ agents have finite local histories $T_i$ and
+actions $U_i$, and $Q:\prod_iT_i\times\prod_iU_i\to\R$ is a one-step joint action-value
+table. Write $\mathrm{Opt}(\tau)=\arg\max_uQ(\tau,u)$. Reading $Q$ as the common payoff
+$u$ of \cref{def:cp-game} or \cref{def:three-game} (private inputs $x_i=\tau_i$, actions
+$a_i=u_i$) gives optimal selections $\sigma$, greedy tensors $T_\sigma$, and $D(Q)$.
+
+\begin{definition}[Factorisation classes]\label{def:factor-classes}
+\begin{itemize}
+\item $Q$ is \emph{VDN-representable} if $Q(\tau,u)=\sum_iQ_i(\tau_i,u_i)$ for some $Q_i$
+ \cite[\S3]{SunehagVDN}.
+\item $Q$ is \emph{QMIX-representable} if there are $Q_i:T_i\times U_i\to\R$ and, for each
+ $\tau$, a function $f_\tau:\R^n\to\R$, non-decreasing in each argument, with
+ $Q(\tau,u)=f_\tau(Q_1(\tau_1,u_1),\dots,Q_n(\tau_n,u_n))$. This is the derivative-free form
+ of \cite[\S4, eq.~(5)]{RashidQMIX}. There the mixing depends on the state through
+ hypernetworks; letting it depend on the joint history is the most permissive reading.
+\item $Q$ satisfies \emph{strong IGM} if there are $Q_i$ with
+ $\mathrm{Opt}(\tau)=\prod_i\arg\max_{u_i}Q_i(\tau_i,u_i)$ for all $\tau$
+ \cite[Def.~1]{SonQTRAN}.
+\item $Q$ satisfies \emph{weak IGM} if there are $g_i:T_i\to U_i$ with
+ $(g_1(\tau_1),\dots,g_n(\tau_n))\in\mathrm{Opt}(\tau)$ for all $\tau$ (ours): some
+ decentralised greedy execution is optimal.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Factorisation classes and the greedy tensor]\label{prop:igm}
+\begin{enumerate}
+\item VDN $\Rightarrow$ QMIX $\Rightarrow$ weak IGM, and strong IGM $\Rightarrow$ weak IGM.
+\item Strong IGM holds iff there are non-empty $O_i(\tau_i)\subseteq U_i$ with
+ $\mathrm{Opt}(\tau)=\prod_iO_i(\tau_i)$ for all $\tau$.
+\item Weak IGM $\iff D(Q)=0\iff\min_\sigma H(T_\sigma)=0$, for every geometric tensor functional
+ obeying \cite[\S\S4.1--4.2]{OAI:ERH} and distinct agent points. For $n=3$, $D$ is
+ $D_{\mathrm{bb}}$.
+\item No implication in (1) reverses, and QMIX and strong IGM are incomparable.
+\item If every $|T_i|=1$ (a single-state matrix game), weak IGM holds and
+ $\min_\sigma H(T_\sigma)=0$ for every $Q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) VDN is QMIX with $f_\tau(q)=\sum_iq_i$. QMIX $\Rightarrow$ weak IGM: choose
+$g_i(\tau_i)\in\arg\max Q_i(\tau_i,\cdot)$. For every $u$, $Q_i(\tau_i,g_i(\tau_i))\ge Q_i(\tau_i,u_i)$
+for all $i$, so monotonicity of $f_\tau$ gives $Q(\tau,g(\tau))\ge Q(\tau,u)$. Strong
+$\Rightarrow$ weak: choose $g_i(\tau_i)\in\arg\max Q_i(\tau_i,\cdot)$; then $g(\tau)\in\prod_i\arg\max Q_i=\mathrm{Opt}(\tau)$.
+
+(2) If $Q_i$ witness strong IGM, take $O_i(\tau_i)=\arg\max Q_i(\tau_i,\cdot)$. Conversely
+let $Q_i(\tau_i,u_i)=[u_i\in O_i(\tau_i)]$; since $O_i(\tau_i)\ne\emptyset$, its argmax is $O_i(\tau_i)$.
+
+(3) Weak IGM is condition (b) of \cref{prop:logrank-comm}(3) for $n=2$ and of
+\cref{prop:three-agent}(4) for $n=3$, with $\sigma=(g_i)$. Those results give the
+equivalences.
+
+(4) All examples are single-state ($|T_i|=1$), except the last.
+\emph{QMIX, not VDN:} $Q=\begin{psmallmatrix}0&1\\1&3\end{psmallmatrix}$ is
+$f(q_1(u_1),q_2(u_2))$ with $q_i(u)=u$ and the non-decreasing $f(q)=q_1+q_2+q_1^+q_2^+$. An
+additive $Q$ has $Q_{00}+Q_{11}=Q_{01}+Q_{10}$, but here $3\ne2$.
+\emph{Strong IGM, not QMIX:} the matrix game of \cite[\S3.5, Table~1(a)]{SonQTRAN},
+$Q=\begin{psmallmatrix}8&-12&-12\\-12&0&0\\-12&0&0\end{psmallmatrix}$ with actions $A,B,C$,
+has the unique optimum $(A,A)$, so strong IGM holds with $O_i=\{A\}$. Suppose $Q=f(q_1,q_2)$
+with $f$ non-decreasing. If $q_2(A)\le q_2(B)$, then $Q(A,A)\le Q(A,B)$, i.e.\ $8\le-12$;
+so $q_2(B)<q_2(A)$. Then $Q(B,B)\le Q(B,A)$, i.e.\ $0\le-12$, a contradiction.
+\emph{QMIX, not strong IGM:} $Q=\begin{psmallmatrix}0&1\\1&1\end{psmallmatrix}=\max(q_1,q_2)$
+with $q_i(u)=u$. Its argmax set $\{(0,1),(1,0),(1,1)\}$ is not a product, so (2) fails.
+Weak IGM holds, with $g\equiv(1,1)$.
+\emph{Not weak IGM:} with private bits $\tau_1,\tau_2$ and $Q(\tau,u)=[u_1=u_2=[\tau_1=\tau_2]]$
+(the equality game) $D=2$, so weak IGM fails by (3).
+The QTRAN example also shows weak IGM $\not\Rightarrow$ QMIX, strong IGM $\not\Rightarrow$ QMIX,
+and QMIX $\not\Rightarrow$ VDN. The max example shows QMIX $\not\Rightarrow$ strong IGM and
+weak $\not\Rightarrow$ strong.
+
+(5) With one history per agent, any $u^*\in\mathrm{Opt}$ gives constant $g_i\equiv u^*_i$.
+\end{proof}
+
+\begin{corollary}[Communication needed for factored greedy execution]\label{cor:igm-comm}
+Suppose the agents first run a protocol and then each acts as a function of its history
+and its view. Greedy execution of this kind is optimal at every $\tau$ iff the protocol
+solves $Q$ in the sense of \cref{def:cc}, \cref{def:blackboard} or \cref{def:network}.
+Hence the least number of bits that makes factored greedy execution optimal is $D(Q)$,
+and $D(Q)\ge\log_2\min_\sigma\operatorname{rank}M_\sigma=\min_\sigma H(T_\sigma)/(\ell\ln2)$ for $n=2$, and
+$D_{\mathrm{bb}}(Q)\ge\min_\sigma H(T_\sigma)/(W\ln2)$ for $n=3$. For $n=3$ the least
+distance-weighted cost is at least $\min_\sigma H(T_\sigma)/\ln2$.
+\end{corollary}
+\begin{proof}
+The first sentence restates the definitions of solving. The bounds are
+\cref{prop:logrank-comm}(2), \cref{prop:three-agent}(3) and \cref{prop:network}(3).
+\end{proof}
+
+\begin{remark}[Reading: the answer to RQ4 for the greedy placement]
+The together/separately distinction of the greedy tensor ($\min_\sigma H>0$ versus $=0$)
+is exactly weak IGM, that is, whether decentralised greedy execution can be optimal. It
+is blind to the representability gaps between VDN, QMIX and IGM. By (5) these gaps
+appear already in single-state games, where $H=0$ always. The QTRAN game is IGM but not
+QMIX-representable, so the failure of VDN and QMIX there is a failure of the value
+function class to fit $Q$, not a coordination requirement. Where partial observability
+breaks weak IGM, $H$ is positive and measures, through \cref{cor:igm-comm}, the
+communication that factored execution would need. That is the Phase 3 quantity, not a
+new one. So for this placement the answer to RQ4 is negative: the ATG distinction
+reduces to IGM/zero-communication, and it does not detect the VDN/QMIX representability
+gaps. Detecting those would need a placement of the values themselves (options (b)/(c)
+of D11, not pursued).
+\end{remark}
+
+\begin{remark}[Numerical observation, experiment~06]
+(A) Of 300 single-state $3\times3$ games with payoffs in $\{0,\dots,4\}$: none VDN, 14 QMIX,
+153 strong IGM, all 300 weak IGM (as (5) requires). (B) Of 300 two-agent tables with
+$|T_i|=|U_i|=2$, payoffs in $\{0,1,2\}$ (at most 4096 optimal selections): none VDN, 19 QMIX,
+1 strong IGM, 123 weak IGM. The other 177 had $\log_2\min_\sigma\operatorname{rank}M_\sigma\in\{1,\log_23\}$.
+Among those, the correlation between this quantity and the regret of the best factored
+greedy policy was $0.46$. $H$ is a rank, not a value loss.
+\end{remark}
