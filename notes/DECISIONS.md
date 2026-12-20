@@ -56,3 +56,10 @@ F_φ = {f_h(s,a) = θ_h[φ(s), a]} for an aggregation φ : S → [k], episodic d
 MDPs with a fixed initial state, greedy policies with a tie rule depending only on the
 action values. Implemented exactly in `atg_rl.rl.bellman` (thesis Prop. `prop:bellman`).
 Links to D4: the same aggregations can serve as coarsening maps.
+
+**D7 [proposed by Claude, awaiting user confirmation, 2026-12-20] Placement for two-agent
+games.** Each agent's input leg and action leg sit at that agent's point (P1, P2), at
+distance l. Rationale: an agent's local map acts exactly on what it observes and controls,
+so tensor restriction = local computation. Consequence: T_σ is a matrix and H = l log rank
+(thesis Prop. `prop:logrank-comm`).
+

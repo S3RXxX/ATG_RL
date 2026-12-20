@@ -61,6 +61,16 @@ i.e. whether different admissible functionals really differ on some T_f.
 and 5 (text l.248, 255–259, 336–343 of `pdftotext` output) and PMLR 70:1704–1713 listing.
 Matches the implementation; see thesis remark after Def. `def:bellman`.
 
+**Q13 (open; Phase 3).** With two agents ATG = log-rank bound (Prop.
+`prop:logrank-comm`). Geometry only matters with ≥ 3 points: three agents on a
+triangle, or two agents plus a point for the environment state or a coordinator. Which
+first? For three agents the analogue of D(u) is multiparty number-in-hand
+communication, and the cut ranks are the flattening ranks across each agent.
+
+**Q14 (open).** Verify from Kushilevitz–Nisan (1997) the public-coin O(1) protocol for
+equality cited in the remark after Prop. `prop:logrank-comm`, and the log-rank lower bound
+attribution (Mehlhorn–Schmidt 1982).
+
 ## Lean
 
 **Q7 (open).** Mechanize W for a general finite measure on the circle (integrals), and
