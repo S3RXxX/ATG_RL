@@ -36,9 +36,16 @@ dimension and witness rank later.
 matrix games; compare copy cost with the deterministic communication complexity of the
 coordination function. Dec-POMDP toys afterwards.
 
-**D4 [pending] Characteristic-free replacement for J and "mod α" in e(T).** User asked what
-J := H would mean (answered in chat 2026-12-20; recommendation: J := H, with residue copies
-replaced by chosen coarsening maps).
+**D4 [decided by user, 2026-12-20] J := H, with residue copies replaced by coarsening maps.**
+e(T) := (H(T⁺) − H(T) − B_low)/n, where T⁺ adds, for each low signal x_i, a leg for
+φ_i(x_i) at V_i (φ_i a chosen coarsening map, e.g. a state aggregation or an observation
+function) and a final copy of each output at the reader point (D/100 in [ERH]), and
+B_low = Σ_i (log |range φ_i|)(W(K_i ∪ {V_i}) − W(K_i)). Rationale: the reduction loss
+H − J and the arithmetic upper bound [ERH Thm 5.5] have no RL meaning; what remains is the
+price per output of gathering the outputs at a reader, beyond a prepaid allowance. This is
+**our** definition, not the sources'; results about it are ours. Elementary consequences
+(ours): −B_low/n ≤ e(T) (dropping a leg is a local map), and e(T) = 0 when every output is
+held on a set whose hull contains the reader.
 
 **D5 [decided by user, 2026-12-20] Which RL objects.** Start with (a) deterministic MDPs,
 s′ = f(s,a), as label tensors, and (b) group-structured dynamics (abelian codes, via the
