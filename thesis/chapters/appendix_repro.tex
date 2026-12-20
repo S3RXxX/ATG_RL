@@ -1,0 +1,29 @@
+\chapter{Reproducibility}\label{app:repro}
+
+The repository contains the Python package \texttt{atg\_rl} (\texttt{src/}), its tests
+(\texttt{tests/}, run with \texttt{uv run pytest}), the experiments (\texttt{experiments/},
+each a script run with \texttt{uv run python experiments/<name>.py}; outputs in
+\texttt{experiments/results/}), the Lean project (\texttt{lean/}, Lean
+\texttt{v4.37.1} with Mathlib \texttt{v4.37.1}, built with \texttt{lake build}) and this
+thesis (\texttt{thesis/}, \texttt{latexmk -pdf main.tex}). Continuous integration runs
+lint, tests, the \LaTeX{} build and the Lean build on every push. All ranks are exact
+over $\Q$ (fraction arithmetic). The only floating-point quantities are the planar cut
+integral, widths, and the Fermat point in the routing bounds. For the Fermat point any
+point gives a valid bound.
+
+\begin{center}
+\begin{tabular}{lll}
+\textbf{Experiment} & \textbf{Content} & \textbf{Reported in}\\\hline
+\texttt{exp01} & affine MDPs: cut formula vs.\ \cref{cor:mdp-code} & \cref{ch:rl}\\
+\texttt{exp02} & bounds on $H(T_f)$; Bellman rank & \cref{sec:H-bounds,sec:bellman}\\
+\texttt{exp03} & two agents: log-rank vs.\ $D$ & \cref{ch:marl}\\
+\texttt{exp04} & three agents: $H$ vs.\ $D_{\mathrm{bb}}$ & \cref{sec:three-agents}\\
+\texttt{exp05} & network cost vs.\ cut bound & \cref{sec:network}\\
+\texttt{exp06} & VDN/QMIX/IGM classes & \cref{ch:fa}\\
+\texttt{exp07} & sharper bounds on exp02/exp04 instances & \cref{sec:sharp}, \cref{sec:network}
+\end{tabular}
+\end{center}
+
+Seeds are fixed in each script. Experiments~02, 04 and~05 use the bounds of
+\cref{prop:H-bounds,prop:three-agent} only, so that their reported numbers are
+reproducible. Experiment~07 adds \cref{prop:sharp-bounds}.

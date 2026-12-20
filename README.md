@@ -24,9 +24,21 @@ itself calls them "raw research data". This project treats every ATG statement a
 | `notes/OPEN_QUESTIONS.md`, `notes/DECISIONS.md` | uncertainty and modelling choices |
 | `src/atg_rl/geometry.py` | hulls, support functions, width with pluggable measure, copy increment |
 | `src/atg_rl/placed_tensor.py` | centered label tensors; H where the axioms fix it |
+| `src/atg_rl/codes.py` | abelian codes, exact ranks, exact planar Gaussian cut formula |
+| `src/atg_rl/tensor3.py` | sharp bounds on H for three placed legs (components, soft folding) |
+| `src/atg_rl/rl/` | deterministic MDPs, bounds on H(T_f), aggregated Bellman rank |
+| `src/atg_rl/marl/` | two/three-agent games, blackboard and network communication, VDN/QMIX/IGM |
+| `experiments/` | exp01–exp07 (seeded scripts; results in `experiments/results/`) |
 | `tests/` | pytest, incl. the known-answer toy case of the ERH manuscript (§2.7) |
 | `thesis/` | LaTeX (amsthm) draft |
-| `lean/` | Lean 4 + Mathlib: support-function and copy-increment lemmas |
+| `lean/` | Lean 4 + Mathlib: support-function, copy-increment and network-cost lemmas |
+
+## Findings (summary; details in `thesis/`)
+
+In every setting studied the ATG value reduces to a known rank/cut quantity weighted by
+the geometry: weighted log flattening ranks on codes, log-rank for two agents, a
+(never better than the cut bound) lower bound on three-agent communication, and exactly
+the IGM condition for factored value functions.
 
 ## Quick start
 

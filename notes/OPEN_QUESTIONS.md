@@ -102,9 +102,9 @@ W({x,y}) = |x−y| / W = perimeter/2 for half arc length. Current Lean covers di
 
 ## Later phases (record, do not start)
 
-**Q8.** Does relabeling invariance of H (permuting basis coordinates is free) give
+**Q8 (resolved: thesis Prop. `prop:rl-basic`(1), yes).** Does relabeling invariance of H (permuting basis coordinates is free) give
 invariance of any placement of P(s′|s,a) under state relabeling? Expected yes; trivial.
 
-**Q9.** Bisimulation: is H monotone under state aggregation (a local map at the s′ leg)?
+**Q9 (resolved: Prop. `prop:rl-basic`(2)–(3); quotients can only lower H, strictly in general).** Bisimulation: is H monotone under state aggregation (a local map at the s′ leg)?
 Local maps cannot increase H, so aggregation can only decrease it. The converse direction
 needs structure.

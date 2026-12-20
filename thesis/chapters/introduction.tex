@@ -16,3 +16,30 @@ treat every ATG statement as claimed.
 \item[RQ3] Multi-agent: does copy cost lower-bound coordination or communication?
 \item[RQ4] Function approximation: factored versus joint representations.
 \end{description}
+
+\paragraph{Answers in brief.}
+In every setting studied, the ATG value reduces exactly to a known rank or cut
+quantity, weighted by the geometry of the placement (\cref{ch:conclusions}). On abelian
+codes with three placed legs it is $\sum_vc_v\log r_v$, a weighted sum of log flattening
+ranks. For two agents it is the log-rank of the joint policy matrix. For three agents
+it lower-bounds blackboard and distance-weighted communication, but never beats the cut
+bound that we can certify. With the greedy-action placement, it is exactly the
+individual-global-max condition and is blind to the representability gaps of VDN and
+QMIX. Beyond codes the rules determine $H$ only on direct sums of simple pieces, where
+it can lie strictly below the weighted log-rank formula. Elsewhere they bracket it.
+
+\paragraph{Working rules.}
+Every definition and claim is labelled Definition, Lemma, Proposition, Theorem,
+Conjecture or Remark. Nothing is called a theorem without a complete proof, and results
+of the ATG manuscripts that we use without proof are labelled Claimed Theorem.
+Experiments test conjectures on small instances and never replace proofs. Modelling
+choices that shape the results were made explicitly, not by default, and are recorded with their
+rationale in \texttt{notes/DECISIONS.md}.
+
+\paragraph{Structure.}
+\Cref{ch:background} recalls the sources and the outside notions.
+\Cref{ch:framework} extracts the framework and lists the rules used throughout.
+\Cref{ch:rl} treats transition tensors, codes, bounds and the Bellman rank.
+\Cref{ch:marl} treats two- and three-agent coordination and communication.
+\Cref{ch:fa} treats value factorisation. \Cref{ch:limitations,ch:conclusions} discuss
+the limitations and the answers.

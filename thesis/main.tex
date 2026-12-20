@@ -30,9 +30,24 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Working draft. All statements attributed to arithmetic tensor geometry (ATG) are
-\emph{claimed} results of unrefereed preprints and are labelled ``Claimed Theorem''.
-Only statements labelled Lemma, Proposition or Theorem carry complete proofs here.
+We ask whether the non-arithmetic core of arithmetic tensor geometry (ATG), a
+framework of placed tensors whose value is governed by the mean width of the points that
+hold them, gives a useful formal measure of information in reinforcement learning and
+multi-agent systems. We extract the rules of the framework and apply them to
+transition tensors, joint policies and factored value functions. On abelian codes with
+three placed legs the ATG value is a weighted sum of log flattening ranks, with weights
+fixed by the triangle. For two agents it equals the log-rank of the joint policy matrix.
+For three agents it lower-bounds blackboard and distance-weighted communication. Protocols
+priced by width are tensor networks, but the bound never beats the cut bound that we can
+certify. With the greedy-action placement, vanishing ATG value is exactly the
+individual-global-max condition, and the measure is blind to the representability gaps
+of VDN and QMIX. Beyond codes, the rules determine the value on direct sums of simple
+pieces, where it falls strictly below the weighted log-rank formula. Elsewhere they give
+two-sided bounds, and every certified lower bound stays below that formula. The answer
+is therefore largely negative: in the settings studied, ATG reduces to known rank and cut
+measures, weighted by geometry. All ATG statements are \emph{claimed} results of
+unrefereed preprints and are labelled ``Claimed Theorem''. Only statements labelled
+Lemma, Proposition or Theorem carry complete proofs here.
 \end{abstract}
 \tableofcontents
 
@@ -43,6 +58,9 @@ Only statements labelled Lemma, Proposition or Theorem carry complete proofs her
 \input{chapters/marl}
 \input{chapters/fa}
 \input{chapters/limitations}
+\input{chapters/conclusions}
+\appendix
+\input{chapters/appendix_repro}
 
 \bibliographystyle{plain}
 \bibliography{refs}

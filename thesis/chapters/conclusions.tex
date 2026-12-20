@@ -1,0 +1,76 @@
+\chapter{Conclusions}\label{ch:conclusions}
+
+The brief allowed a clean negative answer: ``the ATG cost reduces to a known measure
+in setting Y''. In every setting studied this is where the evidence points. The
+reductions are exact theorems, and the new ingredient is the geometry: the weights
+$c_v$ and the price $W$ of a shared label.
+
+\section{Answers to the research questions}
+
+\paragraph{RQ1 (extraction).} The non-arithmetic core consists of placed tensors, local
+maps, direct sums on a point set, the width $W$ (half the perimeter) and the eight rules of
+\cref{sec:rules}. Exact values are forced for shared labels
+(\cref{cthm:copy}), matrices (\cref{lem:matrix-value}), direct sums of such pieces
+(\cref{prop:sharp-bounds}(1)) and, assuming the claimed cut formula, abelian codes
+(\cref{cthm:cut}). For three points the code value is
+$\sum_vc_v\log r_v$ (\cref{prop:triangle}). For other tensors the rules give only two-sided
+bounds (\cref{prop:H-bounds,prop:sharp-bounds}). Every lower bound we can certify is at
+most the cut value $\sum_vc_v\log r_v$.
+
+\paragraph{RQ2 (single-agent RL).} For transition tensors that are codes, $H$ is a weighted
+sum of the three log flattening ranks. Placement (b) gives exactly $\log\operatorname{rank}P$
+(\cref{cor:mdp-code}). $H$ is invariant under relabelling and can only decrease under
+aggregation and bisimulation quotients (\cref{prop:rl-basic}). For general deterministic
+MDPs $H$ is bracketed by rank-type quantities. It is not the weighted log-rank formula,
+since direct sums fall strictly below it (\cref{prop:direct-sum-cut}). It does not track the
+Bellman rank, which depends on rewards and function classes
+(experiment~02). Answer: on codes, ATG reduces to flattening ranks. Elsewhere, what the
+rules certify is still rank data.
+
+\paragraph{RQ3 (multi-agent).} The hypothesis that copy cost lower-bounds the communication
+needed for optimal decentralised coordination holds for deterministic exchange, but
+only as a classical bound in disguise:
+\begin{itemize}
+\item two agents: $H=\ell\log\operatorname{rank}M_\sigma$, the log-rank bound
+ (\cref{prop:logrank-comm});
+\item three agents on a triangle, blackboard: $D_{\mathrm{bb}}\ge\min_\sigma H/(W\ln2)$, attained by
+ broadcast (\cref{prop:three-agent});
+\item distance-weighted point-to-point protocols, with a bit priced at the width of its
+ participants: protocols are tensor networks and $C\ge\min_\sigma H/\ln2$
+ (\cref{prop:network}). This bound never beats the elementary cut bound that we can certify.
+ In 8 of 100 random games it is provably weaker (experiment~07).
+\end{itemize}
+$H$ is not a lower bound for randomised communication, and zero communication is
+equivalent to $\min_\sigma H=0$.
+
+\paragraph{RQ4 (function approximation).} With the greedy-action placement,
+$\min_\sigma H=0$ is exactly weak IGM: some decentralised greedy execution is optimal
+(\cref{prop:igm}). The distinction is blind to the representability gaps between VDN,
+QMIX and IGM, which already occur in single-state games where $H=0$. Where partial
+observability breaks IGM, $H$ measures the communication that factored execution would
+need (\cref{cor:igm-comm}), which is the RQ3 quantity again.
+
+\section{Contributions}
+Results that are ours (with complete proofs):
+\cref{prop:triangle} and \cref{cor:mdp-code} (three-point code formula);
+\cref{prop:rl-basic};
+\cref{prop:H-bounds,prop:sharp-bounds,prop:direct-sum-cut} (bounds, the
+ceiling of certified lower bounds, values strictly below the cut value);
+\cref{prop:bellman};
+\cref{prop:logrank-comm,prop:three-agent,prop:network} (communication); and
+\cref{prop:igm} with \cref{cor:igm-comm} (factorisation). The modelling choices are
+listed in \texttt{notes/DECISIONS.md}. Code, tests and seven experiments are in
+\texttt{src/}, \texttt{tests/} and \texttt{experiments/} (\cref{app:repro}). Lean
+mechanises the width lemmas and the network cost arithmetic.
+
+\section{Open problems}
+\begin{itemize}
+\item \Cref{conj:cut-ceiling}: is $H\le\sum_vc_v\log r_v$ for every tensor on three points? If so,
+ the ATG bound on network cost is always dominated by the cut bound.
+\item Do admissible functionals differ on some non-code tensor such as $T_f$ (Q10), or is
+ $H$ determined by the rules?
+\item Are the functionals of \cite[\S4.2]{OAI:ERH} ordinary spectral systems, so that the cut
+ formula applies to them (Q5b)?
+\item Stochastic kernels, more than three agents, multi-step histories, adaptive
+ point-to-point schedules, and placements of values rather than greedy actions (Q17).
+\end{itemize}

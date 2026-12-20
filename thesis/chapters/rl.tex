@@ -140,6 +140,16 @@ two tensors are equivalent by a discrete Fourier transform). For $s'=s$, $r_a=1$
 $H=\log n$: a wire from $s$ to $s'$ and a free action leg.
 \end{remark}
 
+\begin{remark}[Numerical observation, experiment~01]
+For all 222 affine MDPs $f(s,a)=\alpha s+\beta a\pmod n$ with $2\le n\le8$, $1\le m\le4$ and
+$\beta m\equiv0\pmod n$, enumerated in
+\texttt{experiments/exp01\_codes\_vs\_ranks.py}, the exact planar cut formula
+(\cref{lem:planar-cut}, evaluated in \texttt{atg\_rl.codes.cut\_formula\_H}) agrees with
+\cref{cor:mdp-code} to $9\cdot10^{-16}$. Only 1 of 2000 random $4\times2$ deterministic MDPs was recognised as affine in the
+standard labelling. The test is conservative, since other labellings are not tried, but
+codes are evidently rare among transition tensors.
+\end{remark}
+
 \section{Bounds for general deterministic MDPs}\label{sec:H-bounds}
 
 For $f$ not affine, \cref{cthm:cut} does not apply and the axioms of
@@ -412,3 +422,13 @@ and the linear span of such a subset is $\operatorname{span}(\{r_\pi\}\cup\opera
 differences of nearby points give $\operatorname{col}L_\pi$, and one point adds $r_\pi$.
 Hence $\operatorname{span}\{g_f\}=\operatorname{span}\bigcup_\pi(\{r_\pi\}\cup\operatorname{col}L_\pi)$.
 \end{proof}
+
+\begin{remark}[Numerical observation, experiment~02]
+On the 200 random MDPs of experiment~02 ($|\mathcal S|=5$, $|\mathcal A|=2$, horizon~3,
+rewards in $\{0,1,2\}$), the upper bound on $H$ correlates with $\operatorname{rank}P$
+($0.97$). The lower bound hardly correlates with the Bellman rank of the identity
+aggregation ($0.17$). This is expected. $H(T_f)$ depends only on the dynamics, whereas
+the Bellman rank also depends on rewards, horizon and the function class, and is bounded
+by $\operatorname{rank}P$ (\cref{prop:bellman}(1)). The ATG value is a static rank-type
+quantity of the transition tensor and does not track the learning-theoretic measure.
+\end{remark}
