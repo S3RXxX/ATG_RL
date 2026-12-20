@@ -73,7 +73,7 @@ alternative; see Q15.
 for the thesis). Values may differ over other fields (parity example, thesis remark after
 Prop. `prop:three-agent`).
 
-**D10 [decided by user, 2026-12-20; details proposed by Claude] Point-to-point comparison.**
+**D10 [decided by user, 2026-12-20; details proposed by Claude and confirmed by user, incl. fixed schedule] Point-to-point comparison.**
 Three agents, deterministic protocols with a *fixed schedule* of one-bit messages; content
 depends on the sender's view. A bit with participants Q (sender plus receivers) costs
 W(Q): d_ij for point-to-point, W(S) for a broadcast (optional variant). Rationale: this is
