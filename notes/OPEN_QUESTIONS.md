@@ -33,13 +33,29 @@ of final copies minus allowance); (b) keep a coarsening map in place of reductio
 momentum plane 𝓜 and gap G = 3/4. Purely arithmetic, or does part survive? → Read
 [ERH] §§5.2–5.3 and Part III.
 
-**Q5 (open).** Verify the planar rewriting of the Gaussian cut formula,
-H = ½ ∫_{S¹}∫_ℝ log r(u,t) dt dμ(u) (μ half arc length), then implement it and test
-against the shared-label values.
+**Q5 (resolved 2026-12-20).** Planar rewriting H = ¼∫₀^{2π} G(u_θ) dθ (thesis Lemma
+`lem:planar-cut`, proof complete given [ATG Thm. A.1]); implemented exactly in
+`atg_rl.codes.cut_formula_H`, checked against shared labels, products of wires and a
+Monte Carlo evaluation of the Gaussian form.
+
+**Q5b (open).** [ATG Thm. A.1] is stated for "ordinary spectral systems on a whole
+Euclidean flat". We assume the planar H of [ERH Thm. 4.2] is one (ERH §4.2 says its
+evaluations make the plane a spectral space as in [EUC §2]). → Check the definition of
+"ordinary" in [ATG §3] / [EUC §2].
 
 **Q6 (open).** "Held together vs. separately": [ERH §2.4] gives the qualitative point. Is
 there a quantitative statement (a lemma bounding H for summands at separate points)?
 → Search [ERH] Part II (§§6.x "Additive sharing and its normalization").
+
+**Q10 (open; Phase 2 next).** For deterministic MDPs that are not codes (almost all: 1 in
+2000 random 4×2 MDPs is affine, exp01), H is not determined. Bounds available from the
+axioms (ours, to be proved in thesis): upper, T_f is a restriction of the wires s→s′ and
+a→s′ followed by a local map at s′, so H ≤ |x_s−x_{s′}| log|S| + |x_a−x_{s′}| log|A|;
+lower, the movement bound (4.1) against the collapsed placement. How tight are they?
+
+**Q11 (open; Phase 2 next).** Bellman rank (D2) depends on a function class and a policy
+class. Which classes for tabular deterministic MDPs? (With all Q-functions, it is at most
+|S|; a meaningful comparison needs a restricted class.) → Needs a decision.
 
 ## Lean
 

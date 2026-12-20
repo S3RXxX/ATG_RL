@@ -106,9 +106,10 @@ when all legs coincide; H(r×r identity, legs ℓ apart) = ℓ log r.
   code tensor T_C = Σ_{c∈C} ⊗_j e_{c_j}, C ≤ Π_j A_j a subgroup of finite abelian groups,
   *every* spectral system gives
   H(T; x) = (√(2π)/2) E_g ∫_ℝ log r_T({j : g·x_j > t}) dt, g ~ N(0, I_d),
-  with cut rank r_{T_C}(S) = |π_S C|·|π_{J∖S} C| / |C| (log₂ there). Not yet implemented.
-  Our planar rewriting (ours, to be checked): H = ½ ∫_{S¹} ∫_ℝ log r(u,t) dt dμ(u) with μ
-  half arc length; it reproduces s·log r for two points at distance s.
+  with cut rank r_{T_C}(S) = |π_S C|·|π_{J∖S} C| / |C| (log₂ there), statement at ATG
+  `main.tex` l.7027–7048. Planar form (ours, proved in thesis Lemma `lem:planar-cut`):
+  H = ¼ ∫₀^{2π} ∫_ℝ log r(u_θ,t) dt dθ = ½ ∫_{S¹}∫_ℝ log r dt dμ (μ half arc length).
+  Implemented exactly: `atg_rl.codes.cut_formula_H`. Assumption: Q5b.
 - General tensors: **not** determined by the axioms as far as we know (`NotDetermined`).
   [EUC §1]: averaging log cut ranks is not a spectral point in general.
 
