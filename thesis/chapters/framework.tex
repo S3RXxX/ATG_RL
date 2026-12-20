@@ -1,0 +1,65 @@
+\chapter{The extracted framework}\label{ch:framework}
+
+Sources: \cite[\S\S4.1--4.2, 5.1]{OAI:ERH}, \cite[\S\S1, 5]{OAI:EUC}. Natural logarithms.
+
+\section{Support functions and width}
+
+\begin{definition}[Support function and width {\cite[\S4.2]{OAI:ERH}}]\label{def:width}
+For a non-empty compact $S\subset\R^2$ and $P\in\R^2$ let
+$h_S(P)=\max_{x\in S}x\cdot P$. For a finite positive Borel measure $\mu$ on the unit
+circle let $W_\mu(S)=\int h_S\,d\mu$. The \emph{width} $W=W_{\mu_0}$ uses
+$\mu_0=$ half arc length on the unit circle.
+\end{definition}
+
+\begin{proposition}\label{prop:perimeter}
+For every non-empty compact convex $K\subset\R^2$, $W(K)=\tfrac12\operatorname{per}(K)$,
+where a segment has perimeter twice its length and a point has perimeter $0$. In
+particular $W(\{x,y\})=|x-y|$.
+\end{proposition}
+\begin{proof}
+Cauchy's formula gives $\int_0^{2\pi}h_K(\cos\theta,\sin\theta)\,d\theta=\operatorname{per}(K)$
+for planar compact convex $K$; multiply by the density $\tfrac12$ of $\mu_0$. For a segment
+$[x,y]$, translate $x$ to $0$; then $h(\theta)=\max(0,(y-x)\cdot u_\theta)$ and
+$\int_0^{2\pi}\max(0,|y-x|\cos\theta)\,d\theta=2|y-x|$.
+\end{proof}
+
+\begin{lemma}[Pointwise submodularity]\label{lem:submod}
+Let $A,B\subset\R^2$ be finite with $A\cap B\neq\emptyset$. Then for every $P$,
+$h_{A\cup B}(P)+h_{A\cap B}(P)\le h_A(P)+h_B(P)$; hence, for every $\mu$,
+$W_\mu(A\cup B)+W_\mu(A\cap B)\le W_\mu(A)+W_\mu(B)$.
+\end{lemma}
+\begin{proof}
+$h_{A\cup B}=\max(h_A,h_B)$ and, by monotonicity, $h_{A\cap B}\le\min(h_A,h_B)$. Since
+$\max(a,b)+\min(a,b)=a+b$ the pointwise claim follows; integrate against $\mu\ge0$.
+\end{proof}
+
+\section{Copy increment}
+
+\begin{definition}[Copy increment]\label{def:copy}
+For finite non-empty $K\subset\R^2$, $V\in\R^2$ and $q\ge1$ put
+$c_\mu(K,V;q)=(\log q)\,\bigl(W_\mu(K\cup\{V\})-W_\mu(K)\bigr)$.
+\end{definition}
+
+\begin{lemma}\label{lem:copy}
+$c_\mu(K,V;q)=(\log q)\int(V\cdot P-h_K(P))_+\,d\mu(P)$. Consequently $c_\mu\ge0$;
+$c_\mu(K',V;q)\le c_\mu(K,V;q)$ whenever $K\subseteq K'$; and $c_\mu(K,V;q)=0$ whenever
+$V\in\conv K$.
+\end{lemma}
+\begin{proof}
+$h_{K\cup\{V\}}=\max(h_K,V\cdot P)$ and $\max(a,b)-b=(a-b)_+$. Monotonicity of $h$ in
+$K$ gives the second claim. If $V=\sum_i\lambda_ix_i$ is a convex combination of points
+of $K$ then $V\cdot P\le\max_i x_i\cdot P=h_K(P)$, so the integrand vanishes.
+\end{proof}
+
+\begin{remark}
+The discrete-measure versions of \cref{lem:submod,lem:copy} are mechanized in
+\texttt{lean/ATGLean/Support.lean}.
+\end{remark}
+
+\begin{claimed}[Shared label and copy bound {\cite[Thm.~5.3, Prop.~5.2]{OAI:EUC},
+\cite[\S4.2, Lemma~6.1]{OAI:ERH}}]\label{cthm:copy}
+For every geometric tensor functional $H$, $H(D_S(r))=W(S)\log r$. If a value from a
+$d$-element alphabet is available at every point of $S\subseteq T$, copying it to $T$
+increases $H$ by at most $(W(T)-W(S))\log d$, with equality for an independent shared
+label.
+\end{claimed}
