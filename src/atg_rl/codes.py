@@ -5,7 +5,7 @@ several cyclic coordinates placed at the same point) and a subgroup C <= prod_j 
 
     T_C = sum_{c in C} (x)_j e_{c_j}.
 
-[ATG, Thm. A.1] (claimed; `main.tex` l.7034-7048 of the ATG manuscript): every ordinary
+[ATG, Thm. A.1] (claimed; `main.tex` l.7023-7039 of the ATG manuscript): every ordinary
 spectral system H on a Euclidean flat gives
 
     H(T_C; x) = (sqrt(2 pi)/2) E_g int_R log r_T({j : g.x_j > t}) dt,   g ~ N(0, I_d),

@@ -107,7 +107,7 @@ when all legs coincide; H(r×r identity, legs ℓ apart) = ℓ log r.
   *every* spectral system gives
   H(T; x) = (√(2π)/2) E_g ∫_ℝ log r_T({j : g·x_j > t}) dt, g ~ N(0, I_d),
   with cut rank r_{T_C}(S) = |π_S C|·|π_{J∖S} C| / |C| (log₂ there), statement at ATG
-  `main.tex` l.7027–7048. Planar form (ours, proved in thesis Lemma `lem:planar-cut`):
+  `main.tex` l.7023–7039. Planar form (ours, proved in thesis Lemma `lem:planar-cut`):
   H = ¼ ∫₀^{2π} ∫_ℝ log r(u_θ,t) dt dθ = ½ ∫_{S¹}∫_ℝ log r dt dμ (μ half arc length).
   Implemented exactly: `atg_rl.codes.cut_formula_H`. Assumption: Q5b.
 - General tensors: **not** determined by the axioms as far as we know (`NotDetermined`).
