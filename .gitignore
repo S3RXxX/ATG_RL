@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# experiments
+experiments/results/
+# LaTeX
+thesis/*.aux
+thesis/*.bbl
+thesis/*.blg
+thesis/*.fdb_latexmk
+thesis/*.fls
+thesis/*.log
+thesis/*.out
+thesis/*.toc
+thesis/*.pdf
+# Lean
+lean/.lake/
+# downloaded papers (licensing: keep local)
+notes/papers/*.pdf
