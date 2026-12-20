@@ -1,2 +1,58 @@
 \chapter{Limitations}\label{ch:limitations}
-To be written (Phase 5).
+
+\section{Status of the foundations}
+\begin{itemize}
+\item The ATG manuscripts are unrefereed, model-generated preprints. Everything we take
+ from them is either a rule of \cref{sec:rules} or a Claimed Theorem. Our propositions
+ hold for every functional with the rules of \cref{sec:rules}. If no such functional
+ exists, they are vacuous, but they are not false.
+\item The exact values for codes (\cref{prop:triangle}, \cref{cor:mdp-code},
+ \cref{prop:three-agent}(5), \cref{prop:network}(4)) rest on the Gaussian cut formula
+ (\cref{cthm:cut}). That formula is stated for ``ordinary spectral systems on a Euclidean
+ flat''. We have not verified that the functionals of \cite[\S4.2]{OAI:ERH} are of this
+ kind (\texttt{notes/OPEN\_QUESTIONS.md}, Q5b).
+\item The excess $e(T)$ and the arithmetic functional $J$ are replaced by $J:=H$ with
+ coarsening maps (decision D4). No result here says anything about the arithmetic
+ parts of ATG.
+\end{itemize}
+
+\section{Modelling choices}
+\begin{itemize}
+\item Field $\Q$ (D9). Values of tensors that are not codes may depend on the field. The
+ parity tensor equals $\langle2\rangle$ over $\Q$ but not over $\mathbb F_2$.
+\item Placements are fixed by hand (D1, D7, D8). Placement (b) collapses $H$ to
+ $\log\operatorname{rank}P$. Placement (a) is one choice among many, and all results
+ depend on it through the coefficients $c_v$.
+\item Deterministic MDPs and one-step games only (D5, D11). Stochastic kernels,
+ multi-step Dec-POMDPs and more than three agents are not treated. The
+ zero-communication equivalence for $H$ is proved only for $n\le3$.
+\item Communication: deterministic protocols only. The point-to-point model uses fixed
+ schedules (D10); adaptive schedules are not covered. $H$ is not a lower bound for
+ randomised communication.
+\item RQ4 uses the greedy-action placement (option (a) of D11). Placements of the values
+ themselves were not studied.
+\end{itemize}
+
+\section{What is not determined}
+\begin{itemize}
+\item For tensors that are not codes or direct sums of exact pieces, $H$ is only bracketed. On random
+ $5\times2$ MDPs the median gap is $29\%$ of the upper bound (experiment~07). Every
+ certified lower bound is at most the cut value (\cref{prop:sharp-bounds}(5)). We do not
+ know whether admissible functionals differ on these tensors (Q10).
+\item \Cref{conj:cut-ceiling} is open.
+\end{itemize}
+
+\section{Experiments and mechanisation}
+\begin{itemize}
+\item All experiments are exhaustive or random searches on very small instances
+ ($|\mathcal S|\le5$, $|X_i|\le4$, at most three agents), with exact rational
+ arithmetic for ranks. Selections are enumerated by brute force, and games with too many
+ optimal selections are skipped. The skip counts are reported. Experiments support and
+ test propositions; they prove nothing.
+\item Lean~4 mechanises the discrete-measure width lemmas
+ (\texttt{lean/ATGLean/Support.lean}) and the arithmetic of the network cost identity and
+ cut bound (\texttt{lean/ATGLean/Network.lean}). Width for general measures (Q7), the
+ tensor-rank arguments and the direct-sum inequalities are not mechanised.
+\item One citation in a remark (\cite{KushilevitzNisan}) has not been checked against the
+ source (Q14).
+\end{itemize}

@@ -17,6 +17,35 @@ $P\in\{0,1\}^{(\mathcal S\times\mathcal A)\times\mathcal S}$; its rank is the ra
 MDP in the low-rank-MDP sense. Write $r_s,r_a,r_{s'}$ for the ranks of the flattenings
 $s\mid(a,s')$, $a\mid(s,s')$ and $s'\mid(s,a)$; thus $r_{s'}=\operatorname{rank}P$.
 
+\begin{proposition}[Relabelling, aggregation, bisimulation]\label{prop:rl-basic}
+For every geometric tensor functional and every placement of the legs $s,a,s'$:
+\begin{enumerate}
+\item (Relabelling.) For permutations $\pi$ of $\mathcal S$ and $\tau$ of $\mathcal A$, the MDP
+ $f^{\pi,\tau}(s,a)=\pi(f(\pi^{-1}s,\tau^{-1}a))$ has $H(T_{f^{\pi,\tau}})=H(T_f)$.
+\item (Aggregation.) For $\phi:\mathcal S\to\bar{\mathcal S}$, the aggregated tensor
+ $T_f^\phi=\sum_{s,a}e_s\otimes e_a\otimes e_{\phi(f(s,a))}$ has $H(T_f^\phi)\le H(T_f)$.
+\item (Bisimulation.) If $\phi$ is onto and $\phi(s_1)=\phi(s_2)$ implies
+ $\phi(f(s_1,a))=\phi(f(s_2,a))$ for all $a$, the quotient MDP
+ $\bar f(\phi(s),a)=\phi(f(s,a))$ has $H(T_{\bar f})\le H(T_f)$. The inequality can be strict.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $T_{f^{\pi,\tau}}$ is obtained from $T_f$ by the permutation $\pi$ at $x_s$ and at $x_{s'}$
+and $\tau$ at $x_a$. These are local maps with local inverses; apply (R) of
+\cref{sec:rules}. (2) Apply the local map $e_z\mapsto e_{\phi(z)}$ at $x_{s'}$, and use (R).
+(3) Apply $e_s\mapsto e_{\phi(s)}$ at $x_s$ and at $x_{s'}$. The image is
+$\sum_{s,a}e_{\phi(s)}\otimes e_a\otimes e_{\phi(f(s,a))}=\sum_{\bar s,a}|\phi^{-1}(\bar s)|\,e_{\bar s}\otimes e_a\otimes e_{\bar f(\bar s,a)}$,
+because by the hypothesis every $s$ in the class $\bar s$ contributes the same term. The
+diagonal map $e_{\bar s}\mapsto e_{\bar s}/|\phi^{-1}(\bar s)|$ at $x_s$ then gives $T_{\bar f}$;
+apply (R). For strictness take $\mathcal S=\{0,1\}$, one action, $f(s)=s$ and $\phi$ constant.
+Then $T_f$ is the identity matrix $I_2$ on $x_s,x_{s'}$ with a vector leg, so
+$H=|x_s-x_{s'}|\log2>0$, while $T_{\bar f}$ is a scalar with $H=0$.
+\end{proof}
+
+The converse of (3) fails in general: a quotient keeps only what the classes see. Since
+$H$ is monotone under every local map, the same argument shows that any coarsening of
+observations or actions can only lower the value.
+
 \section{Abelian codes and the cut formula}
 
 \begin{definition}[Code tensor {\cite[App.~A]{OAI:ATG}}]\label{def:code}
@@ -141,11 +170,8 @@ Let $H$ be any geometric tensor functional obeying the rules of \cite[\S\S4.1--4
 \end{proposition}
 
 \begin{proof}
-We use: (R) local linear maps cannot increase $H$; (A) additivity on tensor products;
-(M) a nonzero matrix with its legs at distance $\ell$ has $H=\ell\log\operatorname{rank}$
-(\cite[\S2.4]{OAI:ERH}: value $\log\operatorname{rank}$ at unit distance, together with
-homogeneity; for $\ell=0$ all legs coincide and $H=0$); (D) $H(D_S(r))=W(S)\log r$;
-(F) the folding bound \cite[eq.~(4.2)]{OAI:ERH}; and the leg conventions: legs at one point
+We use the rules (R), (A), (M), (D) and (F) of \cref{sec:rules} (for (M) with $\ell=0$
+all legs coincide and $H=0$), and the leg conventions: legs at one point
 are grouped, basis coordinates may be permuted, trivial legs inserted or removed. A
 nonzero vector $e_c$ at a point is equivalent to a trivial leg, since $1\mapsto e_c$ and
 the covector $e_c^*$ are local maps; so by (R) it does not change $H$.

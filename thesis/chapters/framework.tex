@@ -63,3 +63,43 @@ $d$-element alphabet is available at every point of $S\subseteq T$, copying it t
 increases $H$ by at most $(W(T)-W(S))\log d$, with equality for an independent shared
 label.
 \end{claimed}
+
+\section{Placed tensors and the rules we use}\label{sec:rules}
+
+We follow \cite[\S\S4.1--4.2]{OAI:ERH} (\texttt{main.tex} l.2196--2340 of that manuscript).
+A \emph{placed tensor} is a tensor over a field (here $\Q$, decision D9) together with a
+point of $\R^2$ for each of its legs. Legs at the same point are grouped, and trivial
+(one-dimensional) legs may be added or removed. A \emph{local map} is a linear map
+acting on the legs at one point; it may change dimensions. $A$ is a \emph{restriction}
+of $B$ if local maps take $B$ to $A$. The \emph{direct sum on $S$} of tensors whose
+points lie in a finite set $S$ gives the summands disjoint coordinate blocks at every
+point of $S$. The \emph{shared label} is $D_S(r)=\sum_{j\le r}\bigotimes_{x\in S}e_j$ (a
+\emph{wire} if $|S|=2$).
+
+A \emph{geometric tensor functional} $H$ assigns a real number to each nonzero placed
+tensor ($H(0)=-\infty$). We use only the following properties, all stated in
+\cite[\S4.2]{OAI:ERH}:
+\begin{description}
+\item[(R)] local linear maps cannot increase $H$; hence $H$ is invariant under local maps
+ with a local inverse (in particular under permutations of coordinates);
+\item[(A)] $H$ is additive on tensor products;
+\item[($\oplus$)] a direct sum on $S$ has value
+ $\operatorname{soft}_{W(S)}(H(T_j))=W(S)\log\sum_j\exp(H(T_j)/W(S))$;
+\item[(D)] consequently $H(D_S(r))=W(S)\log r$;
+\item[(M)] a nonzero matrix with its two legs at distance $\ell$ has $H=\ell\log\operatorname{rank}$
+ (from (R) and (D), \cref{lem:matrix-value});
+\item[(F)] for tensors in the same spaces,
+ $H(\sum_{j\le M}T_j)\le\operatorname{soft}_{W(S)}(H(T_j))\le\max_jH(T_j)+W(S)\log M$
+ \cite[eq.~(4.2)]{OAI:ERH};
+\item[(Mv)] for two placements $x,y$ of a nonzero tensor with leg dimensions $r_i$,
+ $|H(T;x)-H(T;y)|\le\sum_i|x_i-y_i|\log r_i$ \cite[eq.~(4.1)]{OAI:ERH};
+\item[(C)] $H$ is jointly convex in the leg positions, homogeneous of degree one under
+ dilations, and translation invariant.
+\end{description}
+A nonzero vector at a point is equivalent to a trivial leg: $1\mapsto e_c$ and $e_c^*$ are
+local maps. The existence of such functionals is claimed in
+\cite[Thm.~4.2]{OAI:ERH}, \cite[Thm.~1.1]{OAI:EUC} and \cite[Thm.~1.1]{OAI:ATG}. For a
+fixed finite $S$ of positive diameter, $T\mapsto\exp(H(T)/W(S))$ is a spectral point in the
+sense of Strassen \cite[\S4.2]{OAI:ERH}. All propositions below that say ``for every
+geometric tensor functional'' use only (R)--(C), and hold for every functional with these
+properties, whether or not the existence claims are correct.

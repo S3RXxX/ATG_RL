@@ -1,0 +1,82 @@
+\chapter{Background}\label{ch:background}
+
+This chapter fixes notation and recalls the outside notions used later. ATG material is
+taken from the manuscripts themselves. Results that we do not prove are either labelled
+Claimed Theorem or appear with a proof in later chapters.
+
+\section{The sources}\label{sec:sources}
+
+The ATG manuscripts are three preprints in the repository \texttt{openai/math} (commit
+\texttt{25d68c0}, read December 2026): \cite{OAI:ERH} (extended Riemann hypothesis for
+Dedekind zeta functions, whose \S4 contains the tensor functionals used here),
+\cite{OAI:ATG} (the foundations manuscript, whose Appendix~A contains the Gaussian cut
+formula), and \cite{OAI:EUC} (Euclidean geometry in the asymptotic spectrum of tensors).
+The repository describes them as raw research data. None is refereed, and we treat every
+statement in them as claimed. We extract only their non-arithmetic core: placed tensors,
+the width $W$ and the rules of \cref{sec:rules}. The number-theoretic parts (the excess
+$e(T)$, residue fields, admissibility) are recorded in \texttt{notes/atg\_core.md} and are
+not used. Where we replace an arithmetic ingredient, this is a modelling decision
+(\texttt{notes/DECISIONS.md}, D4).
+
+\section{Tensors and restriction}\label{sec:tensor-background}
+
+Let $T\in V_1\otimes\cdots\otimes V_k$ over $\Q$. For a set $J$ of legs, the
+\emph{flattening} of $T$ across $J$ is $T$ read as a matrix with rows indexed by the
+legs in $J$. Its rank is the \emph{flattening rank} (or cut rank) across $J$. The
+\emph{tensor rank} $R(T)$ is the least number of product tensors summing to $T$. The
+\emph{unit tensor} $\langle r\rangle=\sum_{j\le r}e_j\otimes\cdots\otimes e_j$ is the shared
+label $D_S(r)$ when its legs are placed at the points of $S$. With the legs grouped
+into parties, $A$ is a \emph{restriction} of $B$ if linear maps on each party take $B$
+to $A$. Flattening ranks across party cuts and tensor rank can only decrease under
+restriction. \cite[\S4.2]{OAI:ERH} relates its functionals to Strassen's asymptotic
+spectrum \cite{Strassen1988}, which we cite through \cite{OAI:ERH} only. A
+\emph{spectral point} is a monotone map to $\R_{\ge0}$ preserving zero, unit, $\otimes$ and
+$\oplus$. For a fixed set $S$ of points, $\exp(H/W(S))$ is one (\cref{sec:rules}).
+
+\section{Width}\label{sec:width-background}
+
+For a compact $S\subset\R^2$, $W(S)=\int h_S\,d\mu$, where $h_S$ is the support
+function and $\mu$ is half arc length on the unit circle
+\cite[\S4.2]{OAI:ERH}. Thus $W$ is half the perimeter of the convex hull
+(\cref{prop:perimeter}) and $W(\{x,y\})=|x-y|$. This is the mean-width diversity of
+\cite{BryantTupper2014}, as noted in \cite[\S4.2]{OAI:ERH}. For three points we write
+$c_v=\frac12(d_{vw}+d_{vz}-d_{wz})$. Then $c_v+c_w=d_{vw}$ and $\sum_vc_v=W$
+(\cref{prop:triangle}). On the unit equilateral triangle $W=\frac32$ and every
+$c_v=\frac12$.
+
+\section{Reinforcement learning objects}\label{sec:rl-background}
+
+A finite deterministic MDP has states $\mathcal S$, actions $\mathcal A$ and a transition
+function $f:\mathcal S\times\mathcal A\to\mathcal S$ (decision D5; stochastic kernels are
+left for later). Its transition matrix $P\in\{0,1\}^{(\mathcal S\times\mathcal A)\times\mathcal S}$
+has rank equal to the low-rank-MDP rank. The \emph{Bellman rank} of a contextual
+decision process with a value-function class is the rank of the matrix of average
+Bellman errors \cite[Defs.~2 and~5]{JiangBellmanRank}. We use it with state-aggregation
+classes (decision D6, \cref{def:bellman}).
+
+\section{Cooperative multi-agent objects}\label{sec:marl-background}
+
+A one-step cooperative game with private inputs (a one-step Dec-POMDP with
+deterministic observations) has agents $i$ with inputs $x_i$ and actions $a_i$, and a
+common payoff $u(x,a)$. Optimal decentralised play needs some joint action in
+$\arg\max_au(x,\cdot)$ to be computed from local information, possibly after
+communication. Value-factorisation methods learn per-agent utilities $Q_i(\tau_i,u_i)$ and
+combine them additively (VDN, \cite[\S3]{SunehagVDN}) or by a monotone mixing network
+(QMIX, \cite[\S4]{RashidQMIX}). The individual-global-max condition (IGM,
+\cite[Def.~1]{SonQTRAN}) requires the joint argmax to be the product of the local
+argmaxes.
+
+\section{Communication complexity}\label{sec:cc-background}
+
+We use deterministic protocols only. In the two-party model a protocol is a binary tree
+whose nodes are owned by one party, which sends a bit computed from its input and the
+transcript. Each leaf corresponds to a combinatorial rectangle of inputs. For three
+parties we use the number-in-hand \emph{blackboard} model (every bit is seen by everyone;
+leaves are boxes) and a \emph{fixed-schedule point-to-point} model priced by distance
+(decision D10). The definitions used are \cref{def:cc,def:blackboard,def:network}. The
+facts we need, such as rectangles at the leaves and rank at most the number of leaves, are
+proved where they are used. The classical log-rank lower bound
+$D\ge\log_2\operatorname{rank}$ appears as a special case of
+\cref{prop:logrank-comm}(2). Randomised communication is used only in one remark, which
+cites \cite{KushilevitzNisan}. That citation has not been checked against the book
+(\texttt{notes/OPEN\_QUESTIONS.md}, Q14).

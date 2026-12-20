@@ -191,3 +191,13 @@ def test_non_homomorphic_mdp_not_determined():
     assert M.as_code() is None
     with pytest.raises(NotDetermined):
         M.H()
+
+
+def test_bisimulation_quotient_lowers_H():
+    # thesis Prop. `prop:rl-basic` (3): f = s + a mod 4, phi = mod 2 is a bisimulation
+    from atg_rl.rl.tabular import DeterministicMDP
+
+    f = DeterministicMDP.affine(4, 4, 1, 1)
+    q = DeterministicMDP.affine(2, 4, 1, 1)  # quotient: (s mod 2) + a mod 2
+    assert all(q.f[s % 2, a] == f.f[s, a] % 2 for s in range(4) for a in range(4))
+    assert q.H() < f.H()
