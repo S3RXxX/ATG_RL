@@ -47,10 +47,17 @@ issues."). Treat every ATG statement as *claimed*.
 
 ## RL / MARL literature (for `rl_measures.md`, `marl_measures.md`)
 
+**Verified:**
+- N. Jiang, A. Krishnamurthy, A. Agarwal, J. Langford, R. E. Schapire, *Contextual Decision
+  Processes with low Bellman rank are PAC-Learnable*, Proc. 34th ICML, PMLR 70:1704–1713
+  (2017) (listing checked on proceedings.mlr.press/v70); arXiv:1610.09512 (authors, title
+  checked). **Read:** Defs. 1–5 (CDP, average Bellman error, Bellman rank), the tabular
+  factorization (pdf text l.1595). Local copy not kept.
+
+
 All **unverified** (from memory; to be checked against the publications before any
 citation enters `thesis/`):
 
-- N. Jiang, A. Krishnamurthy, A. Agarwal, J. Langford, R. E. Schapire, *Contextual decision processes with low Bellman rank are PAC-learnable*, ICML 2017. (Bellman rank)
 - C. Jin, Q. Liu, S. Miryoosefi, *Bellman eluder dimension: new rich classes of RL problems, and sample-efficient algorithms*, NeurIPS 2021.
 - W. Sun, N. Jiang, A. Krishnamurthy, A. Agarwal, J. Langford, *Model-based RL in contextual decision processes: PAC bounds and exponential improvements over model-free approaches*, COLT 2019. (witness rank)
 - A. Agarwal, S. Kakade, A. Krishnamurthy, W. Sun, *FLAMBE: structural complexity and representation learning of low rank MDPs*, NeurIPS 2020.

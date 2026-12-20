@@ -194,7 +194,7 @@ horizon $H_{\mathrm{ep}}$ and initial state $s_0$. Let $\phi:\mathcal S\to\{1,\d
 $f=(f_1,\dots,f_{H_{\mathrm{ep}}})$ with $f_h(s,a)=\theta_h[\phi(s),a]$, $\theta_h\in\R^{k\times\mathcal A}$
 and $f_{H_{\mathrm{ep}}+1}=0$. Here $\pi_f$ is greedy, with ties broken by a fixed rule
 that depends only on the vector of action values. Following
-\cite{JiangBellmanRank} (definition recalled, see the remark below), set
+\cite[Defs.~2 and~5]{JiangBellmanRank}, set
 \[
  \mathcal E(f,\pi,h)=\mathbb E\bigl[f_h(x_h,a_h)-r(x_h,a_h)-f_{h+1}(x_{h+1},a_{h+1})\,\big|\,
  a_{1:h-1}\sim\pi,\ a_{h},a_{h+1}\sim\pi_f\bigr].
@@ -204,9 +204,14 @@ The Bellman rank is the maximum over $h$.
 \end{definition}
 
 \begin{remark}
-\Cref{def:bellman} follows our recollection of Jiang et al.\ (ICML 2017). It has not yet
-been checked against the paper (\texttt{notes/OPEN\_QUESTIONS.md}, Q12). The class
-$\mathcal F_\phi$ is our choice (decision D6).
+\Cref{def:bellman} is Definitions~2 and~5 of \cite{JiangBellmanRank} (arXiv version):
+$\mathcal E$ is their average Bellman error with $f(x_{H+1},\cdot)\equiv0$, an MDP enters
+with contexts $x_h=(s,h)$ (so $f$ may depend on $h$), and the Bellman rank is the least $M$
+of an exact factorization $\mathcal E(f,\pi_{f'},h)=\langle\nu_h(f'),\xi_h(f)\rangle$ in
+$\R^M$, i.e.\ the maximum over $h$ of the matrix ranks. They take $f$ and the rewards in
+$[0,1]$. This does not change the ranks here: rescaling the rewards leaves the spans in
+\cref{prop:bellman}(3) unchanged, and the open-cone argument applies inside $(0,1)^{k\times\mathcal A}$.
+The class $\mathcal F_\phi$ is our choice (decision D6).
 \end{remark}
 
 \begin{proposition}\label{prop:bellman}

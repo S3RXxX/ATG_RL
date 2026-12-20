@@ -1,15 +1,17 @@
 """Bellman rank of episodic deterministic MDPs for state-aggregation function classes.
 
-Decision D6 (notes/DECISIONS.md). Definition (Jiang, Krishnamurthy, Agarwal, Langford,
-Schapire, ICML 2017; **stated from memory, to be verified against the paper**, see
-notes/OPEN_QUESTIONS.md Q12): for Q-functions f = (f_1..f_H) with greedy policy pi_f,
+Decision D6 (notes/DECISIONS.md). Definition: Jiang, Krishnamurthy, Agarwal, Langford,
+Schapire, ICML 2017 (PMLR 70:1704-1713), arXiv:1610.09512 Definitions 2 and 5 (verified
+2026-12-20; MDPs enter with contexts x_h = (s, h) and f(x_{H+1}, .) = 0). For Q-functions
+f = (f_1..f_H) with greedy policy pi_f,
 
     E(f, pi, h) = E[ f_h(x_h, a_h) - r(x_h, a_h) - f_{h+1}(x_{h+1}, a_{h+1})
                      | a_{1:h-1} ~ pi,  a_h, a_{h+1} ~ pi_f ],      f_{H+1} = 0,
 
 and the Bellman rank is max_h rank of the matrix [E(f, pi_{f'}, h)]_{f', f in F}.
 
-Function class (ours): F_phi = { f_h(s, a) = theta_h[phi(s), a] : theta_h in R^{k x A} }
+They take f and rewards in [0, 1]; ranks are unchanged here (reward scaling preserves the
+spans below, and the open-cone argument works inside the box). Function class (ours): F_phi = { f_h(s, a) = theta_h[phi(s), a] : theta_h in R^{k x A} }
 for an aggregation phi : S -> {0..k-1}.  Greedy policies are exactly the block-constant
 deterministic policies.
 

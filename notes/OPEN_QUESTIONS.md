@@ -57,10 +57,9 @@ i.e. whether different admissible functionals really differ on some T_f.
 
 **Q11 (resolved 2026-12-20 → D6).** Bellman rank uses state-aggregation classes.
 
-**Q12 (open).** Verify the definition of Bellman rank (average Bellman error E(f, π, h),
-roll-in convention, a_{h+1} ~ π_f) against Jiang et al., ICML 2017. arxiv.org and
-proceedings.mlr.press are not reachable from the current environment. → Allow one of
-them, or put the PDF in `notes/papers/`.
+**Q12 (resolved 2026-12-20).** Definition checked against arXiv:1610.09512, Definitions 2
+and 5 (text l.248, 255–259, 336–343 of `pdftotext` output) and PMLR 70:1704–1713 listing.
+Matches the implementation; see thesis remark after Def. `def:bellman`.
 
 ## Lean
 
