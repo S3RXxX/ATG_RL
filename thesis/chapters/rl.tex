@@ -110,3 +110,138 @@ $\frac32\log n$, the value of a shared $n$-valued label on the triangle (over $\
 two tensors are equivalent by a discrete Fourier transform). For $s'=s$, $r_a=1$ and
 $H=\log n$: a wire from $s$ to $s'$ and a free action leg.
 \end{remark}
+
+\section{Bounds for general deterministic MDPs}\label{sec:H-bounds}
+
+For $f$ not affine, \cref{cthm:cut} does not apply and the axioms of
+\cite[\S4.2]{OAI:ERH} do not determine $H(T_f)$ as far as we know. They do bound it. Write
+$F_a\in\{0,1\}^{\mathcal S\times\mathcal S}$ for $F_a[s,z]=[f(s,a)=z]$,
+$G_s\in\{0,1\}^{\mathcal A\times\mathcal S}$ for $G_s[a,z]=[f(s,a)=z]$,
+$M_z\in\{0,1\}^{\mathcal S\times\mathcal A}$ for $M_z[s,a]=[f(s,a)=z]$, $Z=f(\mathcal S\times\mathcal A)$,
+and $W=W(\{x_s,x_a,x_{s'}\})$.
+
+\begin{proposition}[Bounds from the axioms]\label{prop:H-bounds}
+Let $H$ be any geometric tensor functional obeying the rules of \cite[\S\S4.1--4.2]{OAI:ERH}.
+\begin{enumerate}
+\item (Contraction.) For all $v\in\R^{\mathcal A}$, $w\in\R^{\mathcal S}$, $u\in\R^{Z}$,
+ \[H(T_f)\ge\max\Bigl\{|x_s-x_{s'}|\log\operatorname{rank}\textstyle\sum_av_aF_a,\;
+ |x_a-x_{s'}|\log\operatorname{rank}\sum_sw_sG_s,\;
+ |x_s-x_a|\log\operatorname{rank}\sum_zu_zM_z\Bigr\}.\]
+\item (Unit tensor.) If $(s_i,a_i)_{i\le r}$ have distinct $s_i$, distinct $a_i$, distinct
+ $z_i=f(s_i,a_i)$, and $f(s_i,a_j)\notin\{z_1,\dots,z_r\}$ for $i\ne j$, then $H(T_f)\ge W\log r$.
+\item (Folding.)
+ $H(T_f)\le\min\Bigl\{\max_a|x_s-x_{s'}|\log|f(\mathcal S,a)|+W\log|\mathcal A|,\;
+ \max_s|x_a-x_{s'}|\log|f(s,\mathcal A)|+W\log|\mathcal S|,\;
+ \max_z|x_s-x_a|\log\operatorname{rank}M_z+W\log|Z|\Bigr\}.$
+\item (Routing.) For every $p\in\R^2$,
+ $H(T_f)\le|x_s-p|\log|\mathcal S|+|x_a-p|\log|\mathcal A|+|p-x_{s'}|\log|Z|$.
+\item (Coincident legs.) If $x_s=x_a$ then $H(T_f)=|x_s-x_{s'}|\log\operatorname{rank}P$;
+ similarly for the other pairs, with the corresponding flattening rank.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We use: (R) local linear maps cannot increase $H$; (A) additivity on tensor products;
+(M) a nonzero matrix with its legs at distance $\ell$ has $H=\ell\log\operatorname{rank}$
+(\cite[\S2.4]{OAI:ERH}: value $\log\operatorname{rank}$ at unit distance, together with
+homogeneity; for $\ell=0$ all legs coincide and $H=0$); (D) $H(D_S(r))=W(S)\log r$;
+(F) the folding bound \cite[eq.~(4.2)]{OAI:ERH}; and the leg conventions: legs at one point
+are grouped, basis coordinates may be permuted, trivial legs inserted or removed. A
+nonzero vector $e_c$ at a point is equivalent to a trivial leg, since $1\mapsto e_c$ and
+the covector $e_c^*$ are local maps; so by (R) it does not change $H$.
+
+(1) Contracting the $a$-leg with the covector $v$ is a local map at $x_a$ (tensored with
+the identity on any other legs there). It produces the matrix $\sum_av_aF_a$ with legs
+at $x_s,x_{s'}$. Apply (R) and (M); a zero matrix gives the trivial bound $-\infty$. The
+other two cases are the same.
+
+(2) At $x_s$, $x_a$, $x_{s'}$ project onto the coordinates $\{s_i\}$, $\{a_i\}$, $\{z_i\}$.
+These are local maps. The surviving support is $\{(s,a,f(s,a)):s\in\{s_i\},a\in\{a_j\},
+f(s,a)\in\{z_k\}\}=\{(s_i,a_i,z_i)\}$ by the hypotheses. After permuting coordinates this
+is $D_S(r)$, so (R) and (D) give the bound.
+
+(3) $T_f=\sum_aT^a$ with $T^a=F_a\otimes e_a$ in the same spaces. By the remark on vector legs
+and (M), $H(T^a)=|x_s-x_{s'}|\log\operatorname{rank}F_a$, and $\operatorname{rank}F_a=|f(\mathcal S,a)|$
+because the nonzero columns of $F_a$ have disjoint supports. Now apply (F) with
+$M=|\mathcal A|$ summands. The sums over $s$ (with $\operatorname{rank}G_s=|f(s,\mathcal A)|$)
+and over $z\in Z$ are the same.
+
+(4) By (A) and (D), the product of three wires $D_{\{x_s,p\}}(|\mathcal S|)\otimes
+D_{\{x_a,p\}}(|\mathcal A|)\otimes D_{\{p,x_{s'}\}}(|Z|)$ has the right-hand side as its
+value. At $p$ apply the covector $e_{\tilde s}\otimes e_{\tilde a}\otimes e_z\mapsto[z=f(\tilde s,\tilde a)]$.
+This is a local map, and the result is $T_f$ with its $s'$-leg restricted to $Z$. That
+restriction is equivalent to $T_f$, since the projection onto $Z$ and its inclusion are
+local maps. Apply (R).
+
+(5) With $x_s=x_a$ the legs $s,a$ are grouped, so $T_f$ is the matrix $P$ with legs at
+$x_s$ and $x_{s'}$. Apply (M).
+\end{proof}
+
+\begin{remark}[Numerical observation, experiment~02]
+For 200 random deterministic MDPs with $|\mathcal S|=5$, $|\mathcal A|=2$ on the unit
+triangle, the best upper bound exceeds the best lower bound by a median of $32\%$ of the
+upper bound (maximum $46\%$). The best lower bound was always the action contraction in
+(1). The best upper bound was routing (4) in 189 cases and folding over $a$ in 11.
+Every bound is itself a rank or alphabet-size quantity, so even where $H$ is not
+determined, what the axioms certify about it is rank-like.
+\end{remark}
+
+\section{Bellman rank under state aggregation}\label{sec:bellman}
+
+\begin{definition}[Aggregated Bellman rank]\label{def:bellman}
+Let $(\mathcal S,\mathcal A,f,r,H_{\mathrm{ep}},s_0)$ be an episodic deterministic MDP with
+horizon $H_{\mathrm{ep}}$ and initial state $s_0$. Let $\phi:\mathcal S\to\{1,\dots,k\}$ be an aggregation. The class $\mathcal F_\phi$ consists of
+$f=(f_1,\dots,f_{H_{\mathrm{ep}}})$ with $f_h(s,a)=\theta_h[\phi(s),a]$, $\theta_h\in\R^{k\times\mathcal A}$
+and $f_{H_{\mathrm{ep}}+1}=0$. Here $\pi_f$ is greedy, with ties broken by a fixed rule
+that depends only on the vector of action values. Following
+\cite{JiangBellmanRank} (definition recalled, see the remark below), set
+\[
+ \mathcal E(f,\pi,h)=\mathbb E\bigl[f_h(x_h,a_h)-r(x_h,a_h)-f_{h+1}(x_{h+1},a_{h+1})\,\big|\,
+ a_{1:h-1}\sim\pi,\ a_{h},a_{h+1}\sim\pi_f\bigr].
+\]
+The level-$h$ Bellman rank is the rank of $[\mathcal E(f,\pi_{f'},h)]_{f',f\in\mathcal F_\phi}$.
+The Bellman rank is the maximum over $h$.
+\end{definition}
+
+\begin{remark}
+\Cref{def:bellman} follows our recollection of Jiang et al.\ (ICML 2017). It has not yet
+been checked against the paper (\texttt{notes/OPEN\_QUESTIONS.md}, Q12). The class
+$\mathcal F_\phi$ is our choice (decision D6).
+\end{remark}
+
+\begin{proposition}\label{prop:bellman}
+Let $b_h^\phi$ be the level-$h$ Bellman rank for $\mathcal F_\phi$. Then:
+\begin{enumerate}
+\item $b_1^\phi\le1$, and $b_h^\phi\le\min(|\mathcal S|,\operatorname{rank}P)$ for $h\ge2$;
+\item if $\psi=c\circ\phi$ for some map $c$ (that is, $\psi$ is coarser), then $b_h^\psi\le b_h^\phi$ for all $h$;
+\item $b_h^\phi=\operatorname{rank}(DG^\top)$, where the rows of $D$ span
+ $\{d_h^{\pi}:\pi\text{ block-constant}\}$ (state distributions at level $h$) and the rows of $G$ span
+ $\{r_\pi\}\cup\operatorname{col}L_\pi$ over all pairs $\pi=(\pi_h,\pi_{h+1})$ of block-constant policies.
+ Here $g=L_\pi\theta-r_\pi$ is the Bellman residual of $f$ at level $h$ when $\pi_f$ equals $\pi$ at levels $h,h+1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For deterministic dynamics, $\mathcal E(f,\pi_{f'},h)=\langle d_h^{\pi_{f'}},g_f\rangle$,
+where $g_f(x)=f_h(x,\pi_f(x))-r(x,\pi_f(x))-f_{h+1}(x',\pi_f(x'))$ and $x'=f(x,\pi_f(x))$.
+Hence the matrix factors through $\R^{\mathcal S}$, and its rank is at most
+$\dim\operatorname{span}\{d_h^{\pi}\}$.
+
+(1) $d_1=e_{s_0}$. For $h\ge2$, $d_h=\sum_xd_{h-1}(x)\,P[(x,\pi(x)),\cdot\,]$ is a combination of
+rows of $P$.
+
+(2) $\theta^\phi_h[b,a]:=\theta^\psi_h[c(b),a]$ embeds $\mathcal F_\psi\subseteq\mathcal F_\phi$
+with the same greedy policies. The $\psi$-matrix is therefore a submatrix of the $\phi$-matrix.
+
+(3) Greedy policies of $\mathcal F_\phi$ are block-constant, because the tie rule depends only
+on $\theta_h[\phi(x),\cdot]$. Every block-constant policy is greedy for some $\theta$ (put a
+large value on the chosen actions). So the rows range over all block-constant roll-ins, and
+the rank equals $\dim\operatorname{span}\{Dg_f\}$. Fix $\pi=(\pi_h,\pi_{h+1})$. For every
+$\theta$ whose greedy policies are $\pi$, $g_f=L_\pi\theta-r_\pi$, so
+$g_f\in\operatorname{span}(\{r_\pi\}\cup\operatorname{col}L_\pi)$. Conversely, the set
+$\Theta_\pi$ of $\theta$ for which $\pi$ is the \emph{strict} greedy choice is non-empty and
+open. Its image is a relatively open subset of the affine space $-r_\pi+\operatorname{col}L_\pi$,
+and the linear span of such a subset is $\operatorname{span}(\{r_\pi\}\cup\operatorname{col}L_\pi)$:
+differences of nearby points give $\operatorname{col}L_\pi$, and one point adds $r_\pi$.
+Hence $\operatorname{span}\{g_f\}=\operatorname{span}\bigcup_\pi(\{r_\pi\}\cup\operatorname{col}L_\pi)$.
+\end{proof}
