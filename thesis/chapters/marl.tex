@@ -1,2 +1,103 @@
 \chapter{Multi-agent systems}\label{ch:marl}
-To be written (Phase 3).
+
+Decision D3 (\texttt{notes/DECISIONS.md}): two-agent cooperative games, compared with
+deterministic communication complexity. Natural logarithms.
+
+\section{Two-agent common-payoff games with private inputs}
+
+\begin{definition}[Game, optimal selections]\label{def:cp-game}
+Let $X,Y,A_1,A_2$ be finite and $u:X\times Y\times A_1\times A_2\to\R$. Agent~1 observes
+$x\in X$ and plays $a_1$; agent~2 observes $y\in Y$ and plays $a_2$; both receive
+$u(x,y,a_1,a_2)$. Let $\mathrm{Opt}(x,y)=\arg\max_{a_1,a_2}u(x,y,a_1,a_2)$. An
+\emph{optimal selection} is a map $\sigma=(\sigma_1,\sigma_2)$ with
+$\sigma(x,y)\in\mathrm{Opt}(x,y)$ for all $(x,y)$.
+\end{definition}
+
+Without private inputs a fixed optimal joint action needs no coordination. Private
+inputs are what make the centralised optimum hard to reach in a decentralised way.
+
+\begin{definition}[Placed policy tensor]\label{def:policy-tensor}
+For an optimal selection $\sigma$ let
+$T_\sigma=\sum_{x,y}e_x\otimes e_{\sigma_1(x,y)}\otimes e_y\otimes e_{\sigma_2(x,y)}$, with legs
+$x,a_1$ at a point $P_1$ and legs $y,a_2$ at $P_2$, $\ell=|P_1-P_2|>0$ (placement D7). Grouping
+legs pointwise makes $T_\sigma$ the matrix $M_\sigma\in\{0,1\}^{(X\times A_1)\times(Y\times A_2)}$,
+$M_\sigma[(x,a_1),(y,a_2)]=[\sigma(x,y)=(a_1,a_2)]$.
+\end{definition}
+
+\begin{definition}[Communication complexity]\label{def:cc}
+A deterministic protocol is a binary tree. Each internal node belongs to one agent and
+sends a bit that depends only on that agent's input and the bits sent so far. At a leaf
+each agent outputs an action that depends only on its own input and the transcript. The
+protocol \emph{solves} $u$ if at every $(x,y)$ the pair of outputs lies in
+$\mathrm{Opt}(x,y)$. $D(u)$ is the least depth of a protocol that solves $u$.
+\end{definition}
+
+\begin{lemma}[Value of a placed matrix]\label{lem:matrix-value}
+For every geometric tensor functional obeying \cite[\S\S4.1--4.2]{OAI:ERH}, a nonzero
+matrix $M$ with its legs at distance $\ell$ has $H(M)=\ell\log\operatorname{rank}M$. Here
+rank is taken over the field of the tensor.
+\end{lemma}
+\begin{proof}
+If $\operatorname{rank}M=r$ there are matrices with $M=BI_rC$ and $I_r=B'MC'$. Applying a
+matrix on one side is a local map at that leg's point, so local maps take $M$ to $I_r$ and
+back. By (R) of \cref{prop:H-bounds}, $H(M)=H(I_r)$. Moreover $I_r=D_{\{P_1,P_2\}}(r)$, so
+$H(I_r)=W(\{P_1,P_2\})\log r=\ell\log r$ \cite[\S4.2]{OAI:ERH}.
+\end{proof}
+
+\begin{proposition}[ATG value and communication]\label{prop:logrank-comm}
+With natural logarithms and rank over $\mathbb Q$:
+\begin{enumerate}
+\item $H(T_\sigma)=\ell\log\operatorname{rank}M_\sigma$ for every optimal selection $\sigma$.
+\item If a protocol of depth $c$ solves $u$, it induces an optimal selection $\sigma$
+ with $\operatorname{rank}M_\sigma\le2^c$. Hence
+ $\min_\sigma H(T_\sigma)\le\ell\,(\ln2)\,D(u)$.
+\item The following are equivalent: (a) $D(u)=0$; (b) some optimal selection is of the
+ form $\sigma(x,y)=(g_1(x),g_2(y))$; (c) $\min_\sigma H(T_\sigma)=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) is \cref{lem:matrix-value}; $M_\sigma\ne0$.
+
+(2) The inputs reaching a leaf $\tau$ form a rectangle $A_\tau\times B_\tau$, and these
+rectangles partition $X\times Y$; there are at most $2^c$ leaves. On leaf $\tau$ the outputs
+are $g^\tau_1(x)$ and $g^\tau_2(y)$. Let $\sigma$ be the induced selection, which is optimal
+because the protocol solves $u$. Put $p_\tau=\sum_{x\in A_\tau}e_{(x,g_1^\tau(x))}$ and
+$q_\tau=\sum_{y\in B_\tau}e_{(y,g_2^\tau(y))}$. The entry of $\sum_\tau p_\tau q_\tau^\top$ at
+$((x,a_1),(y,a_2))$ counts the leaves $\tau$ with $(x,y)\in A_\tau\times B_\tau$ and
+$(a_1,a_2)=(g_1^\tau(x),g_2^\tau(y))$. Exactly one leaf contains $(x,y)$, so the entry is
+$[\sigma(x,y)=(a_1,a_2)]$. Hence $M_\sigma=\sum_\tau p_\tau q_\tau^\top$ has rank at most
+$2^c$. Apply (1) to an optimal protocol.
+
+(3) (a)$\Rightarrow$(b): a depth-0 protocol is a single leaf. (b)$\Rightarrow$(c):
+$M_\sigma=pq^\top$ with $p=\sum_xe_{(x,g_1(x))}$ and $q=\sum_ye_{(y,g_2(y))}$, so the rank
+is~1. (c)$\Rightarrow$(a): if $\operatorname{rank}M_\sigma=1$, the support of the 0/1 matrix
+$M_\sigma$ is a product $U\times V$ with $U\subseteq X\times A_1$ and $V\subseteq Y\times A_2$.
+For fixed $(x,y)$ exactly one pair $(a_1,a_2)$ has $(x,a_1)\in U$ and $(y,a_2)\in V$, so
+$U_x=\{a_1:(x,a_1)\in U\}$ and $V_y$ are singletons, $\{g_1(x)\}$ and $\{g_2(y)\}$. Then
+$\sigma=(g_1,g_2)$, and the depth-0 protocol outputting $g_1(x),g_2(y)$ solves $u$.
+\end{proof}
+
+\begin{remark}[Reading of \cref{prop:logrank-comm}]
+For two agents the hypothesis of RQ3 holds for deterministic communication, and the ATG
+cost of the optimal joint policy is exactly the classical log-rank lower bound applied to
+the matrix $M_\sigma$ (minimised over optimal selections). So for two agents, ATG
+reproduces a known measure; whatever separates them is the log-rank question. Example:
+for the equality game ($u=1$ iff $a_1=a_2=[x=y]$, $|X|=|Y|=n$) $M_\sigma$ has rank $2n$
+(blocks $I_n$ and $J-I$), so $H/(\ell\ln2)=\log_2n+1$, while $D=\lceil\log_2n\rceil+1$.
+\end{remark}
+
+\begin{remark}[Not a lower bound for randomised communication]
+The ATG value of the equality game grows like $\log n$. With shared public randomness,
+equality is solvable with a bounded number of bits and constant error; this is the
+classical public-coin protocol (to be cited from \cite{KushilevitzNisan}, not yet
+checked). So $H$ does not lower-bound randomised communication, and the RQ3 hypothesis
+can only hold for deterministic exchange. The
+ATG cost is a rank, and ranks do not see randomisation.
+\end{remark}
+
+\begin{remark}[Numerical observation, experiment~03]
+Over 403 random games ($|X|=|Y|\in\{2,3,4\}$, two actions each, payoffs in $\{0,1,2\}$;
+47 games with more than 4096 optimal selections skipped), $\log_2\min_\sigma\operatorname{rank}M_\sigma\le D$
+always held. Equality held in 138/150, 79/150 and 36/103 games for $n=2,3,4$, and the gap
+was at most one bit.
+\end{remark}
