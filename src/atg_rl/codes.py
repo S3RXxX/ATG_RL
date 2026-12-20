@@ -37,6 +37,7 @@ TWO_PI = 2.0 * math.pi
 __all__ = [
     "AbelianCode",
     "all_cuts",
+    "coset_code",
     "cut_formula_H",
     "exact_rank",
     "flattening_rank",
@@ -235,3 +236,16 @@ def all_cuts(n: int) -> list[tuple[int, ...]]:
         if 0 < len(S) < n:
             out.append(S)
     return out
+
+
+def coset_code(moduli: Sequence[int], elements) -> AbelianCode | None:
+    """If ``elements`` (a set of tuples) is a coset c0 + C of a subgroup C of
+    prod Z/moduli, return C, else None. [ATG, Thm. A.1] holds for affine cosets
+    (`main.tex` l.7038: "Both formulas hold on translating C to an affine coset")."""
+    els = {tuple(int(v) % m for v, m in zip(e, moduli, strict=True)) for e in elements}
+    if not els:
+        return None
+    c0 = next(iter(els))
+    shifted = {tuple((a - b) % m for a, b, m in zip(e, c0, moduli, strict=True)) for e in els}
+    code = AbelianCode(tuple(moduli), sorted(shifted))
+    return code if code.elements() == frozenset(shifted) else None
